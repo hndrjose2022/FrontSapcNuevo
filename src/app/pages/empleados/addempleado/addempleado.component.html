@@ -1,0 +1,116 @@
+<h3>FORMULARIO DE JUGADOR</h3>
+<form [formGroup]="ingresos" > <!--*ngIf="this.Data != undefined"   *ngIf="this.banderaSelect === true" -->
+    <div class="formas altura">
+        <div class="p-der">
+            <div class="campo">
+                <label for="nombre" class="espacio">Nombre: </label>
+                <input type="text" class="text" name="nombre" id="nombre" formControlName="nombre" [(ngModel)]="Data.Nombre" required>
+            </div>
+            <div class="campo">
+                <label for="nombre" class="espacio">Apellido: </label>
+                <input type="text"  class="text" name="apellido" id="apellido" formControlName="apellido" [(ngModel)]="Data.Apellido" required>
+            </div>
+            <div class="campo">
+                <label for="cedula" class="espacio">Cedula: </label>
+                <input type="text"  class="text" name="cedula" id="cedula" formControlName="cedula" [(ngModel)]="Data.cedula" required>
+            </div>
+            <div class="campo">
+                <label for="fecha_nac" class="espacio">Fecha Nacimiento: </label>
+                <input name="Ingreso" type="date" class="fech" min="1950-01-01" max="2050-12-31" id="fecha_nac" formControlName ="fecha_nac" [(ngModel)]="Data.f_nacimiento">
+            </div>
+            <!-- <div class="campo">
+                <label for="depto">Departamento: </label>
+            </div> -->
+            <div class="campo">
+                <label for="equipo" class="espacio">Equipo: </label>
+                <input style="width: 0px; visibility: hidden;" type="text" name="equipo" id="deptotext" formControlName="equipo"  [(ngModel)]="Data.nomEquipo" required>
+                <select class="equipo" name="equipo" id="equipo"  >
+                    <option>{{Data.nomEquipo}}</option>   
+                    <option value=" "> Equipos >> </option> 
+                    <option value="{{item.Id_equipo}}" *ngFor="let item of Departamento">{{item.nombre_equipo}}</option>
+                </select>
+            </div>
+            <div class="campo">
+                <label for="carnet" class="espacio"># Carnet: </label>
+                <input type="text"  class="text" name="carnet" id="carnet" formControlName="carnet" [(ngModel)]="Data.cod_carnet" required>
+            </div>
+            <div class="campo">
+                <label for="f_alta" class="espacio">Fecha Alta: </label>
+                <input name="Ingreso" type="date" class="fech" min="2000-01-01" max="2050-12-31" id="f_alta" formControlName ="f_alta" [(ngModel)]="Data.f_altas">
+            </div>
+            <div class="campo">
+                <label for="f_baja" class="espacio">Fecha Baja: </label>
+                <input name="Ingreso" type="date" class="fech" min="2000-01-01" max="2050-12-31" id="f_baja" formControlName ="f_baja" [(ngModel)]="Data.f_baja">
+            </div>
+
+
+
+            <!-- <div class="basicos">
+                <div class="campo">
+                    <label for="genero">Genero: </label>
+                    <select class="genero" name="genero" id="genero" formControlName="genero" > 
+                        <option>{{Data.nombre_genero}}</option>
+                        <option value="1" >Mujer</option>
+                        <option value="2" >Hombre</option>
+                    </select>
+                </div>
+                <div class="campo">
+                    <label for="Tipo">Tipo: </label>
+                    <select class="tiposal" name="tiposal" id="tiposal" formControlName="tiposal" > 
+                        <option>{{Data.tiposal}}</option>
+                        <option value="S" >Semanal</option>
+                        <option value="Q" >Quincenal</option>
+                    </select>
+                </div>
+                <div class="campo">
+                    <label for="seccion">Seccion: </label>
+                    <select class="seccion" name="seccion" id="seccion" formControlName="seccion" > 
+                        <option>{{Data.seccion}}</option>
+                        <option value="D" >Dia</option>
+                        <option value="N" >Noche</option>
+                    </select>
+                </div>
+                <div class="campo">
+                    <label for="temporal">Temporal: </label>
+                    <select class="temporal" name="temporal" id="temporal" formControlName="temporal" > 
+                        <option>{{Data.temporal}}</option>
+                        <option value="S" >Si</option>
+                        <option value="N" >No</option>
+                    </select>
+                </div>
+            </div> -->
+
+            <div class="extend">
+                <!--<button *ngIf="this.banderaButton"  (click)="expandir()"><label>expandir </label></button>
+                <button *ngIf="!this.banderaButton"  (click)="cerrar()"><label>cerrar </label></button>-->
+                <div class="desplegar ocultar">
+
+
+                    <div class="campo">
+                        <label for="telefono" class="espacio">Telefono: </label>
+                        <input type="text" class="text" name="telefono" id="telefono"  formControlName="telefono" [(ngModel)]="Data.contacto" required>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="linea">
+           
+        </div>
+        <div class="p-izq">
+            <img  src="../assets/image/usuario.svg">
+            <ul>
+                <div class="cabecera-col sepa-1">
+                    <i class="fas fa-file-excel"></i>
+                    <input #archivo type="file" multiple class="boton-file"  value="Archivo">
+                </div>  
+            </ul>
+        </div>
+        <div class="botones">
+            <!--<input type="submit" class="save" value="Guardar"> -->
+            <input type="submit" class="update" value="Salvar" (click)="salvar()">
+            <input type="submit" class="delete" value="Limpiar">
+        </div>
+    </div>
+</form>

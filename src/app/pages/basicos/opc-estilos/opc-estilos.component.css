@@ -1,0 +1,168 @@
+/* ====== Contenedor principal ====== */
+.container {
+  max-width: 1000px;
+  margin: auto;
+}
+
+/* ====== Barra de pestañas ====== */
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(6, auto);
+  gap: 15px;
+  border-bottom: 2px solid #ddd;
+  padding-bottom: 5px;
+}
+
+.tab {
+  font-weight: 600;
+  color: #444;
+  cursor: pointer;
+  padding: 8px 15px;
+  border-radius: 5px 5px 0 0;
+  transition: all 0.3s ease;
+}
+
+.tab:hover {
+  color: #0056b3;
+}
+
+.tab.active {
+  background-color: #fff;
+  border: 1px solid #ccc;
+  border-bottom: none;
+  color: #0056b3;
+  box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.05);
+}
+
+/* ====== Contenido ====== */
+.tab-content {
+  display: none;
+  background-color: #fff;
+  border: 1px solid #ccc;
+  border-radius: 0 5px 5px 5px;
+  padding: 20px;
+  margin-top: -1px;
+  line-height: 1.6;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+/* ====== Títulos ====== */
+h2 {
+  color: #1a2a3a;
+  margin-top: 0;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .tabs {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .tabs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/**********************************CUERPO DE LAS PESTAñAS*************************************************/
+
+/* Contenedor principal */
+.container {
+  max-width: 900px;
+  margin: auto;
+  background-color: #fff;
+  border: 1px solid #b0bec5;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  padding: 20px;
+}
+
+/* Título */
+.container h2 {
+  text-align: center;
+  font-weight: 700;
+  border-bottom: 1px solid #ccc;
+  padding-bottom: 10px;
+}
+
+/* Formulario en grid */
+.form-grid {
+  display: grid;
+  grid-template-columns: 150px 5px 1fr;
+  gap: 15px 20px 20px;
+  align-items: center;
+  margin-top: 20px;
+}
+
+/* Etiquetas */
+label {
+  font-weight: 600;
+}
+.box_talla {
+    display: flex;
+}
+
+/* Campos de texto y selects */
+input[type="text"], select {
+  width: 100%;
+  padding: 7px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+input:focus, select:focus {
+  border-color: #0070cc;
+  outline: none;
+  box-shadow: 0 0 3px rgba(0, 112, 204, 0.3);
+}
+
+/* Botón agregar */
+.btn-add {
+  background-color: #0070cc;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.btn-add:hover {
+  background-color: #004c99;
+}
+
+/* Botón guardar */
+.btn-save {
+  display: block;
+  margin: 25px auto 0;
+  background-color: #005da3;
+  color: #fff;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.btn-save:hover {
+  background-color: #004080;
+}
+
+/* Responsivo */
+@media (max-width: 700px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}

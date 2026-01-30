@@ -1,0 +1,298 @@
+h2 {
+  margin-bottom: 10px;
+}
+
+.contenedor {
+  height: 1200px;
+  width: 900px;
+  display: grid;
+  grid-column: auto;
+
+}
+
+.panel-subida {
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: #fff;
+  padding: 20px;
+  display: grid;
+  gap: 15px;
+  text-align: center;
+}
+
+.icono-excel {
+  font-size: 48px;
+  color: #000;
+}
+
+.subida-archivo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.subida-archivo input[type="file"] {
+  display: none;
+}
+
+.subida-archivo label {
+  background-color: #eee;
+  border: 1px solid #888;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+
+.cliente {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.cliente select {
+  padding: 4px;
+}
+
+.btn-subir {
+  background-color: #005da3;
+  color: #fff;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn-subir:hover {
+  background-color: #004c85;
+}
+
+.panel-informacion {
+  border: 1px solid #ccc;
+  background-color: #fff;
+}
+
+.info-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #005da3;
+  color: #fff;
+  padding: 10px;
+}
+
+.btn-refrescar {
+  background-color: #fff;
+  border: none;
+  color: #005da3;
+  padding: 5px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btn-refrescar:hover {
+  background-color: #e0e0e0;
+}
+
+.info-filtros {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+}
+
+
+/* ---------------------------------------------- PANEL Y TABLA  DE REGISTROS -------------------------------------- */
+.panel-info {
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.info-header {
+  background-color: #005da3;
+  color: #fff;
+  padding: 10px 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.btn-refrescar {
+  background: #fff;
+  color: #005da3;
+  border: none;
+  border-radius: 4px;
+  padding: 5px 10px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn-refrescar:hover {
+  background-color: #e5e5e5;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 80px 200px;
+  align-items: center;
+  gap: 10px;
+  padding: 15px;
+}
+
+input[type="date"] {
+  padding: 6px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+/* Tabla estilizada */
+.tabla-contenedor {
+  margin-top: 25px;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.tabla-header {
+  background-color: #e9ecef;
+  padding: 10px 15px;
+  font-weight: 600;
+  border-bottom: 1px solid #ccc;
+}
+
+.tabla-factura {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+}
+
+.tabla-factura thead {
+  background-color: #005da3;
+  color: #fff;
+}
+
+.tabla-factura th,
+.tabla-factura td {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+.tabla-factura tbody tr:hover {
+  background-color: #f1f7ff;
+}
+
+.tabla-factura input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+}
+
+/* Responsive */
+@media (max-width: 800px) {
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tabla-factura th,
+  .tabla-factura td {
+    font-size: 14px;
+    padding: 6px;
+  }
+}
+
+/*  ---------------------------------------- AREA DE ASIGNACION ------------------------------------------- */
+
+h3 {
+  color: #003e6b;
+  margin-bottom: 10px;
+}
+
+.contenedor {
+  background-color: #fff;
+  padding: 25px;
+  border-radius: 8px;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.1);
+  max-width: 900px;
+  margin: auto;
+}
+
+/* GRID PRINCIPAL DEL FORMULARIO */
+.form-asignacion {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 30px;
+  margin-bottom: 20px;
+}
+
+.columna-izquierda {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  row-gap: 12px;
+  column-gap: 10px;
+  align-items: center;
+}
+
+.columna-izquierda label {
+  font-weight: 600;
+}
+
+.columna-izquierda input[type="text"],
+.columna-izquierda input[type="date"],
+.columna-izquierda select {
+  width: 100%;
+  padding: 6px;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+  background-color: #f3f4f6;
+}
+
+.columna-derecha {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 6px;
+}
+
+.columna-derecha label {
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* Botón de acción */
+.acciones {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+
+.btn-enviar {
+  background-color: #005da3;
+  color: white;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 #00497f;
+  transition: background 0.2s;
+}
+
+.btn-enviar:hover {
+  background-color: #00497f;
+}
+
+/* Responsive */
+@media (max-width: 800px) {
+  .form-asignacion {
+    grid-template-columns: 1fr;
+  }
+  .columna-izquierda {
+    grid-template-columns: 1fr;
+  }
+  .acciones {
+    justify-content: center;
+  }
+}

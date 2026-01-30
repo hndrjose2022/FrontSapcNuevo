@@ -1,0 +1,20 @@
+export interface Ingresos {
+    dispo: string,
+    estilos: string,
+    lote: number,
+    po: string,
+    color: string,
+    talla: string,
+    cantPzs: number,
+    IdProgramas: number,
+    Idprocesos: number,
+    FacturaOrden: string,
+    Revision: number,
+    Phanton: number,
+    GraphicColor: string,
+    FechRecibo: string,
+    Observacion: string,
+    planta?: string,
+    IdCliente?: number,
+    IdRegisto?: number
+}

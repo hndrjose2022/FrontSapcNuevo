@@ -1,0 +1,111 @@
+  <div id="loader-overlay" class="loader-overlay" [class.active]="loader">
+    <div class="loader"></div>
+  </div>
+ 
+ <div class="contenedor" style="height:750px; width: 1100px; overflow: scroll;">
+     <h2 class="titulo">QUIEBRE DE TICKETS</h2>
+
+  <form [formGroup]="folderorder" class="formulario">
+    <div class="campo">
+      <label>Ingrese el Nuevo Folder</label>
+      <input type="text" class="form-input" formControlName="folder">
+    </div>
+    <div class="campo">
+      <label>Cliente</label>
+      <select name="Idcliente" id="Idcliente" formControlName="Idcliente">
+            <option value="">--- Elija el Cliente --- </option>
+            <option [value]="item.IdCliente" *ngFor="let item of Clientes" >{{ item.Nombre }}</option>
+      </select>
+    </div>
+    <p class="info">El Último Número de Folder creado es: <strong>{{this.folder}}</strong></p>
+  </form>
+
+  <div class="panel">
+    <div class="panel-header">
+      <span><i class="icon">ℹ</i> Información</span>
+      <button class="btn-refrescar" (click)="this.obtenerDataStatus()">⟳ Refrescar</button>
+    </div>
+    <form [formGroup]="folderorder" class="panel-body">
+      <input type="date" class="form-input" min="2020-01-01" max="2035-12-31" value="2025-10-09" formControlName="fechaRegistro">
+    </form>
+  </div>
+
+  <h3 class="subtitulo">Listado de la Factura</h3>
+
+  <div class="tabla">
+    <div class="fila header">
+      <div>Registro</div>
+      <div>Dispo</div>
+      <div>P.O</div>
+      <div>Estilo</div>
+      <div>Color</div>
+      <div>Talla</div>
+      <div>Lote</div>
+      <div>Cliente</div>
+      <div>Fecha</div>
+
+      <div>PCs Global</div>
+      <div>Peso Global</div>
+      <div>Cant Peso</div>
+      <div>CantPcs Tickets</div>
+      <div>Tot Tickets</div>
+      <div>CantTot Tickets</div>
+      <div>Residuo Tickets</div>
+    </div>
+
+    <div class="fila" *ngFor="let r of rows">
+      <div>{{r.IdRegisto}}</div>
+      <div>{{r.Dispo}}</div>
+      <div>{{r.PO}}</div>
+      <div>{{r.Estilo}}</div>
+      <div>{{r.Color}}</div>
+      <div>{{r.Talla}}</div>
+      <div>{{r.Lote}}</div>
+      <div>{{r.Nombre}}</div>
+      <div>{{r.FechRecibo}}</div>
+
+      <div>{{r.CantPCS}}</div>
+      <div>{{r.pesoGlobal}}</div>
+      <div>
+        <input type="number" [value]="r.PesoXTicket" #pcs (input)="onCantPcsChange(r, (pcs.value))">
+      </div>
+      <div>{{r.cantXTickets}}</div>
+      <div>{{r.totTickets}}</div>
+      <div>{{r.entero}}</div>
+      <div>{{r.residual}}</div>
+    </div>
+  </div>
+
+    <div class="total">
+      <strong>Total General de Tickets: {{totalTickets}}</strong>
+    </div>
+
+
+    <div class="contenedor-form">
+        <div class="form-grid">
+            <div class="campo">
+                <label for="comentario">COMENTARIO:</label>
+                <input type="text" id="comentario" placeholder="Escriba un comentario..." />
+            </div>
+
+            <div class="procesar">
+                <h3>Procesar Información</h3>
+            </div>
+
+            <div class="boton">
+                <button class="btn-enviar" (click)="salvarData()">
+                <i class="fa-solid fa-paper-plane"></i> Enviar
+                </button>
+            </div>
+        </div>
+    </div>
+ </div>
+<script>
+  function showLoader() {
+    document.getElementById("loader-overlay").classList.add("active");
+  }
+
+  function hideLoader() {
+    document.getElementById("loader-overlay").classList.remove("active");
+  }
+</script>

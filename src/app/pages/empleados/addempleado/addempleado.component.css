@@ -1,0 +1,50 @@
+img{
+    width: 150px;
+}
+form{
+    width: 90%;
+    margin: 0 auto;
+    border: 1.2px solid black;
+    border-radius: 17px 17px 17px 17px;
+}
+
+.marca{
+    border: 1px solid red;
+}
+
+.formas{
+    height: 450px;
+    width: 95%;
+    margin: 0 auto;
+    padding-top: 1rem;
+    display: grid;
+    grid-template-columns: 3.5fr 5px 1fr;
+}
+
+.basicos {
+    width: 95%;
+    display: flex;
+    padding-left: 1rem;
+    border: solid 1px black;
+    border-radius: 5px 5px 5px 5px;
+}
+.text-p {
+    width: 30px;
+    margin-left: 0.1rem;
+    margin-right: 0.1rem;
+}
+
+.p-izq {
+    width: 90%;
+    margin-left: 1rem;
+}
+
+.campo{
+    flex-basis: 155px;
+}
+
+.fech {
+    margin-top: 5px;
+    margin-left: 2rem;
+    margin-bottom: 5px;
+}

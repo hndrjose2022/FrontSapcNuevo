@@ -1,0 +1,206 @@
+img {
+
+    width: 150px;
+    border-radius: 15px 15px 15px 15px;
+}
+
+header{
+  background-color: #313131;
+  padding-bottom: 0.2rem;
+  width: 100%;
+}
+
+
+.app-header {
+    display: grid;
+    grid-template-columns: minmax(-webkit-min-content, 185px) minmax(-webkit-max-content, 1.1fr) minmax(-webkit-max-content, 300px);
+    grid-template-columns: minmax(min-content, 185px) minmax(max-content, 1.1fr) minmax(max-content, 300px);
+    -moz-column-gap: 4rem;
+         column-gap: 4rem;
+    align-items: flex-end;
+  }
+  /* @media (max-width: 1200px) {
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--c-gray-600);
+    }
+  } */
+  
+  /* @media (max-width: 500px) {
+    .app-header-navigation {
+      display: none;
+    }
+  } */
+  
+  .app-header-navigation{
+    width: 90%;
+    border-bottom: 1px solid #bdbbb7;
+  }
+
+  .app-header-actions {
+    width: 85%;
+    display: flex;
+    align-items: center;
+    margin: 0 auto;
+  }
+  /* @media (max-width: 500px) {
+    .app-header-actions {
+      display: none;
+    }
+  } */
+  
+  .app-header-logo{
+    height: 50px;
+  }
+
+  .app-header-actions-buttons {
+    display: flex;
+
+    border-left: 1px solid #bdbbb7;
+    margin-left: 2rem;
+    padding-left: 2rem;
+  }
+  .app-header-actions-buttons > * + * {
+    margin-left: 1rem;
+  }
+  
+  .app-header-mobile {
+    display: none;
+  }
+  /* @media (max-width: 900px) {
+    .app-header-mobile {
+      display: flex;
+    }
+  } */
+
+
+.logo {
+    display: flex;
+    align-items: center;
+    padding-left: 2rem;
+    padding-bottom: 0.5rem;
+    padding-top: 0.5rem;
+    border-bottom: 1px solid #bdbbb7;
+}
+
+@media (max-width: 1200px) {
+   .logo {
+      border-bottom: 0;
+    }
+}
+.logo-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 120px;
+    height: 40px;
+  }
+  
+  .logo-title {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+    margin-left: 0.75rem;
+  }
+  .logo-title span:first-child {
+    color: var(--c-text-primary);
+  }
+  .logo-title span:last-child {
+    color: var(--c-text-tertiary);
+  }
+
+
+  .tabs {
+    width: 70%;
+    display: flex;
+    justify-content: space-between;
+    color: var(--c-text-tertiary);
+    
+  }
+  .tabs a {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    text-decoration: none;
+    border-top: 2px solid transparent;
+    display: inline-flex;
+    transition: 0.25s ease;
+  }
+  .tabs a.active, .tabs a:hover, .tabs a:focus {
+    color: var(--c-text-primary);
+    border-color: var(--c-text-primary);
+    cursor: pointer;
+  }
+  /* .tabs a:hover {
+      cursor: pointer;
+  } */
+  .user-profile {
+    display: flex;
+    align-items: center;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    color: var(--c-text-tertiary);
+    transition: 0.25s ease;
+  }
+  .user-profile:hover, .user-profile:focus {
+    color: var(--c-text-primary);
+  }
+  .user-profile:hover span:last-child, .user-profile:focus span:last-child {
+    box-shadow: 0 0 0 4px var(--c-gray-800), 0 0 0 5px var(--c-text-tertiary);
+  }
+  .user-profile span:first-child {
+    display: flex;
+    font-size: 1.125rem;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #bdbbb7;
+    font-weight: 300;
+  }
+  .user-profile span:last-child {
+    transition: 0.25s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin-left: 1.5rem;
+    flex-shrink: 0;
+  }
+
+
+  .icon-button {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 0;
+    background-color: transparent;
+    border: 1px solid var(--c-gray-500);
+    color: var(--c-text-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.25s ease;
+    flex-shrink: 0;
+  }
+  .icon-button.large {
+    width: 42px;
+    height: 42px;
+    font-size: 1.25em;
+  }
+  .icon-button i {
+    transition: 0.25s ease;
+  }
+  .icon-button:hover, .icon-button:focus {
+    background-color: var(--c-gray-600);
+    box-shadow: 0 0 0 4px var(--c-gray-800), 0 0 0 5px var(--c-text-tertiary);
+  }
+
+  .icon-button> img{
+    border-radius: 50%;
+  }
+  

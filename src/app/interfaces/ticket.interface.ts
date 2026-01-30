@@ -1,0 +1,27 @@
+export interface ticket {
+    DesTicket: number,
+    OrdenTrab: string,
+    po: string,
+    Dispo: string,
+    Nombre: string,
+    Estilo: string,
+    Lote: number,
+    Color: string,
+    Tot_Tickets: number,
+    Num_Ticket: number,
+    CantPcs: number,
+    Campo1: string,
+    NombreEstado: string,
+    FechaEstado: string,
+    Talla: string,
+    CantPCS: number,
+    Tiket: number,
+    Imagenes: string,
+    Id: number,
+    Base: number,
+    Area: number,
+    TipoCamisa: number,
+    Estado: number,
+    Peso: number
+
+}

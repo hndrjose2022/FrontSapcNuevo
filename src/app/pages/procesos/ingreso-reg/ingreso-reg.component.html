@@ -1,0 +1,151 @@
+  <div id="loader-overlay" class="loader-overlay" [class.active]="loader">
+    <div class="loader"></div>
+  </div>
+  
+  <div class="contenedor" style="height:810px; overflow: scroll;">
+    
+    <div class="panel-subida">
+      <h2>INGRESO DE FACTURAS</h2>
+      
+      <p>Suba el Archivo de Excel</p>
+      <i class="fa-solid fa-file-excel icono-excel"></i>
+
+      <div class="subida-archivo">
+        <input #archivo type="file" id="archivo" multiple class="boton-file" (change)="capturarArchivo($event)"  value="Archivo" />
+        <label for="archivo">Examinar...</label>
+        <span>seleccione un archivo.</span>
+      </div>
+      <form [formGroup]="fbcliente" class="formulario-Listas">
+        <div class="cliente">
+          <label for="cliente">Cliente</label>
+          <select name="Idcliente" id="Idcliente" formControlName="Idcliente">
+                <option value="">--- Elija el Cliente --- </option>
+                <option [value]="item.IdCliente" *ngFor="let item of Clientes" >{{ item.Nombre }}</option>
+          </select>
+        </div>
+      </form>
+
+
+      <button class="btn-subir" (click)="subirArchivo()">
+        <i class="fa-solid fa-upload"></i> Subir Archivo
+      </button>
+    </div>
+
+    <div>
+      <!-- Panel de información -->
+      <div class="panel-info">
+        <div class="info-header">
+          <span><i class="fa-solid fa-circle-info"></i> Información</span>
+          <button class="btn-refrescar" (click)="this.obtenerDataStatus()">
+            <i class="fa-solid fa-rotate-right"></i> Refrescar
+          </button>
+        </div>
+        <form [formGroup]="fbcliente" class="formulario-Listas">
+          <div class="info-grid">
+            <label for="fechaini">Fecha</label>
+            <input type="date" min="2020-1-01" max="2035-12-31" id="fechaini"  formControlName="fechaRegistro"/>
+          </div>
+        </form>
+
+      </div>
+
+      <!-- Tabla de registros -->
+      <div class="tabla-contenedor" >
+        <div class="tabla-header">
+          <h3><i class="fa-solid fa-list"></i> Listado de la Factura</h3>
+        </div>
+
+        <table class="tabla-factura">
+          <thead>
+            <tr>
+              <th><i class="fa-solid fa-table" ></i>
+                <input type="checkbox" class="allchk" (click)="AllChecked()">
+              </th>
+              <th>Dispo</th>
+              <th>P.O.</th>
+              <th>Estilo</th>
+              <th>Color</th>
+              <th>Talla</th>
+              <th>Lote</th>
+              <th>Cant. Piezas</th>
+              <th>Cliente</th>
+              <th>Fecha</th>
+            </tr>
+          </thead>
+          <tbody id="registros-lista">
+            <tr *ngFor="let item of this.data; index as i;">
+              <td align="center" class="list-grid">
+                <input value="{{item.IdRegisto}}" type="checkbox" id="{{ i }}" />
+              </td>
+              <td hidden> {{item.IdRegisto}} </td>
+              <td> {{ item['Dispo'] }} </td>
+              <td> {{ item.PO }} </td>
+              <td> {{ item.Estilo }} </td>
+              <td> {{ item.Color }} </td>
+              <td> {{ item.Talla }} </td>
+              <td> {{ item.Lote }} </td>
+              <td> {{ item.CantPCS }} </td>
+              <td> {{ item.Nombre }} </td>
+              <td> {{ item.FechRecibo.split("T")[0] }} </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+
+    <div>
+      <h3>Área de Asignación</h3>
+
+      <span *ngFor="let item of orderWip">El ultimo Registro es: {{item.orderWip}}</span>
+      <form class="form-asignacion" [formGroup]="wipOrder">
+        <!-- Columna izquierda (labels + inputs) -->
+        <div class="columna-izquierda">
+          
+          <label for="orden">Orden de Trabajo</label>
+          <input type="text" id="orden" formControlName="OrdenTrab" />
+
+          <label for="estado">Estado de la prenda:</label>
+          <select name="estado" id="estado" formControlName="Estado">
+              <option value="">--- Elija el Estado --- </option>
+              <option [value]="item.Idestado" *ngFor="let item of arrEstdos" >{{ item.NombreEstado }}</option>
+          </select>
+
+          <label for="fecha">Fecha de Inicio</label>
+          <input type="date" id="fecha"  formControlName="FechaInicio"/>
+
+          <label for="area">Área de Inicio</label>
+          <select name="areaini" id="areaini" formControlName="Area">
+              <option value="" > -- Elija una Area -- </option>
+              <option [value]="item.Id" *ngFor="let item of arrAreas">{{ item.NomArea }}</option>
+          </select>
+        </div>
+
+        <!-- Columna derecha (checkboxes) -->
+        <div class="columna-derecha">
+            <div *ngFor="let item of sareas; index as i;" class="box">
+                  <input  value="{{item.sareas_nombre}}" id="box" class="cajas" type="checkbox" (click)="adArray(item.sareas_nombre)">
+                   <label for="normal">{{item.sareas_nombre}}</label>
+            </div>
+        </div>
+      </form>
+
+      <h3>Procesar Información</h3>
+
+      <div class="acciones">
+        <button type="submit" class="btn-enviar" (click)="ProcesarData()">
+          <i class="fa-solid fa-paper-plane"></i> Enviar
+        </button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  function showLoader() {
+    document.getElementById("loader-overlay").classList.add("active");
+  }
+
+  function hideLoader() {
+    document.getElementById("loader-overlay").classList.remove("active");
+  }
+</script>

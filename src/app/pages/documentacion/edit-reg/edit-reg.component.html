@@ -1,0 +1,102 @@
+    <div class="contenedor" *ngIf="this.data[0] != undefined">
+     <form [formGroup]="ingresos" class="form-grid" *ngFor="let item of data">
+      <div>
+        <label for="dispo">Dispo:</label>
+        <input type="text" name="dispo" id="dispo" formControlName = "dispo" [(ngModel)]="item.Dispo"  required>
+      </div>
+
+      <div>
+        <label for="estilo">Estilo:</label>
+        <input type="text" name="estilos" id="estilos" formControlName="estilos" [(ngModel)]="item.Estilo" required>
+      </div>
+
+      <div>
+        <label for="lote">Lote:</label>
+        <input type="text" name="lote" id="lote" formControlName="lote" [(ngModel)]="item.Lote" required>
+      </div>
+
+      <div>
+        <label for="po">PO:</label>
+        <input type="text" name="po" id="po" formControlName="po" [(ngModel)]="item.PO" required>
+      </div>
+
+      <div>
+        <label for="color">Color:</label>
+        <input type="text" name="color" id="color" formControlName="color" [(ngModel)]="item.Color" required>
+      </div>
+
+      <div>
+        <label for="talla">Talla:</label>
+        <input type="text" name="talla" id="talla" formControlName="talla" [(ngModel)]="item.Talla" required>
+      </div>
+
+      <div>
+        <label for="cantpcs">Cant Pcs:</label>
+        <input type="text" name="cantPzs" id="cantPzs" formControlName="cantPzs" [(ngModel)]="item.CantPCS" required>
+      </div>
+
+      <div>
+        <label for="cliente">Cliente:</label>
+        <input type="text" name="Nombre" id="Nombre" formControlName="Nombre" [(ngModel)]="item.Nombre" required>
+      </div>
+
+      <div>
+        <label for="programa">Programa:</label>
+            <input [(ngModel)]="item.IdProgramas" formControlName="IdProgramas" style="visibility: hidden; width: 5px;" >
+            <input *ngIf="this.banderaSelect !== true" type="text" name="programas"  id="programas" formControlName="IdPrg" [(ngModel)]="item.Campo1" (mouseover)="validar()">
+            <select *ngIf="this.banderaSelect === true" class="form" name="programas" id="programas" formControlName="IdProgramas">     
+                <option [value]="item.Id" *ngFor="let item of programas" >{{item.Campo1}}</option>
+            </select>
+      </div>
+
+      <div>
+        <label for="procesos">Procesos:</label>
+            <input [(ngModel)]="item.Idprocesos" formControlName="Idprocesos" style="visibility: hidden; width: 5px;" >
+            <input *ngIf="this.banderaSelect !== true" type="text" name="Idprocesos"  id="Idprocesos" formControlName="Idprc" [(ngModel)]="item.nomProceso" (mouseover)="validar()">
+            <select *ngIf="this.banderaSelect === true" class="form" name="Idprocesos" id="Idprocesos" formControlName="Idprocesos">
+                <option [value]="item.Id" *ngFor="let item of procesos" >{{item.nomProceso}}</option>
+            </select>
+      </div>
+
+      <div>
+        <label for="factura">Factura:</label>
+        <input type="text" name="FacturaOrden" id="FacturaOrden" formControlName="FacturaOrden" [(ngModel)]="item.FacturaOrden" required>
+      </div>
+
+      <div>
+        <label for="revision">Revisión:</label>
+        <input type="text" name="Phanton" id="Phanton" formControlName="Phanton" [(ngModel)]="item.Phanton" required>
+      </div>
+
+      <div>
+        <label for="phanton">Phanton:</label>
+        <input type="text" name="Phanton" id="Phanton" formControlName="Phanton" [(ngModel)]="item.Phanton" required>
+      </div>
+
+      <div>
+        <label for="graphiccolor">GraphicColor:</label>
+        <input type="text" name="GraphicColor" id="GraphicColor" formControlName="GraphicColor" [(ngModel)]="item.GraphicColor" required>
+      </div>
+
+      <div>
+        <label for="fecharecibo">Fecha Recibo:</label>
+        <input type="date" name="FechRecibo" id="FechRecibo" formControlName="FechRecibo" [(ngModel)]="item.FechRecibo" required>
+      </div>
+
+      <div>
+        <label for="planta">Planta:</label>
+        <input type="text" name="planta" id="planta" formControlName="planta" [(ngModel)]="item.planta" required>
+      </div>
+
+      <div>
+        <label for="observacion">Observación:</label>
+        <input type="text" name="Observacion" id="Observacion" formControlName="Observacion" [(ngModel)]="item.Observacion" required>
+      </div>
+
+      <div class="boton">
+        <button type="submit">
+          <i class="fa-solid fa-floppy-disk"></i> Salvar Cambios
+        </button>
+      </div>
+    </form>
+    </div>

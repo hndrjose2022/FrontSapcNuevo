@@ -1,0 +1,61 @@
+
+<div class="contenedor" style="height:810px; overflow: scroll;">
+  <div class="app">
+    <h2>CONSULTA DE TICKETS</h2>
+
+    <div class="search-box">
+      <label for="search">Buscar por</label>
+      <input id="search"
+            type="text"
+            placeholder="valor"
+            #buscador (input)="onSearch(buscador.value)" />
+    </div>
+
+    <div class="table-wrapper">
+      <div class="table-container">
+        <!-- Cabecera -->
+        <div class="row header">
+          <div>Folder</div>
+          <div>Ticket</div>
+          <div>Tot_Tickets</div>
+          <div>CantPcs</div>
+          <div>Global</div>
+          <div>Dispo</div>
+          <div>P.O</div>
+          <div>Lote</div>
+          <div>Estilo</div>
+          <div>Nombre</div>
+          <div>FechaRecibo</div>
+          <div>Acciones</div>
+        </div>
+
+        <!-- Filas -->
+        <ng-container *ngFor="let r of page; trackBy: trackByTicket">
+          <div class="row body">
+            <div>{{ r.folder }}</div>
+            <div>{{ r.Tiket }}</div>
+            <div>{{ r.Tot_Tickets }}</div>
+            <div>{{ r.CantPcs }}</div>
+            <div>{{ r.Global }}</div>
+            <div>{{ r.Dispo }}</div>
+            <div>{{ r.po }}</div>
+            <div>{{ r.Lote }}</div>
+            <div>{{ r.Estilo }}</div>
+            <div>{{ r.Nombre }}</div>
+            <div>{{ r.FechRecibo }}</div>
+            <div class="action-delete" title="Eliminar fila" (click)="deleteVisual(r)">🗑</div>
+          </div>
+        </ng-container>
+      </div>
+
+      <!-- Paginación -->
+      <div class="pagination">
+        <button (click)="prev()" [disabled]="pageIndex === 0">«</button>
+        <span class="page-info">
+          Página <b>{{ pageIndex + 1 }}</b> de <b>{{ totalPages }}</b>
+        </span>
+        <button (click)="next()" [disabled]="pageIndex >= totalPages - 1">»</button>
+      </div>
+    </div>
+  </div>
+</div>

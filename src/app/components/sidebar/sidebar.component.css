@@ -1,0 +1,132 @@
+ * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    .img-menu{
+      max-width: 10px;
+    }
+
+    .body-sidebard {
+      background-color: #f3f3f3;
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      height: 100vh;
+    }
+
+    /* === SIDEBAR === */
+    .sidebar {
+      background-color: #313131;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1rem;
+      /*border-radius: 0 15px 15px 0;*/
+    }
+
+    .sidebar h2 {
+      margin-bottom: 2rem;
+      font-size: 1.4rem;
+      font-weight: 600;
+    }
+
+    .menu {
+      width: 100%;
+    }
+
+    .menu-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.8rem 1rem;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+      position: relative;
+    }
+
+    .menu-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .menu-item i {
+      font-size: 1rem;
+      width: 20px;
+      text-align: center;
+    }
+
+    .menu-item:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .menu-item.active {
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .menu-item span {
+      font-size: 0.95rem;
+    }
+
+    /* Flecha */
+    .arrow {
+      transition: transform 0.3s ease;
+      font-size: 0.8rem;
+      opacity: 0.8;
+    }
+
+    .menu-item.active .arrow {
+      transform: rotate(90deg);
+    }
+
+    /* Submenús */
+    .submenu {
+      display: none;
+      flex-direction: column;
+      padding-left: 2.5rem;
+      margin-top: 5px;
+      animation: slide 0.3s ease-in-out;
+    }
+
+    .submenu a {
+      color: #fff;
+      text-decoration: none;
+      padding: 5px 0;
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    .submenu.show {
+      display: flex;
+    }
+
+    @keyframes slide {
+      from {opacity: 0; transform: translateY(-5px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    /* Círculos inferiores */
+    .bottom-dots {
+      margin-top: auto;
+      display: flex;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      background-color: #fff;
+      opacity: 0.6;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .dot:hover {
+      opacity: 1;
+    }

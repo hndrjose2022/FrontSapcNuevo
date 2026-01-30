@@ -1,0 +1,336 @@
+/* You can add global styles to this file, and also import other style files */
+@import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+:root {
+  --c-gray-900: #000000;
+  --c-gray-800: #1f1f1f;
+  --c-gray-700: #2e2e2e;
+  --c-gray-600: #313131;
+  --c-gray-500: #969593;
+  --c-gray-400: #a6a6a6;
+  --c-gray-300: #bdbbb7;
+  --c-gray-200: #f1f1f1;
+  --c-gray-100: #ffffff;
+  --c-green-500: #45ffbc;
+  --c-olive-500: #e3ffa8;
+  --c-white: var(--c-gray-100);
+  --c-text-primary: var(--c-gray-100);
+  --c-text-secondary: var(--c-gray-200);
+  --c-text-tertiary: var(--c-gray-500);
+}
+
+
+
+/* *,
+*:before,
+*:after {
+  box-sizing: border-box;
+} */
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+select,
+input,
+textarea {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+body {
+  background-color: #313131;
+}
+
+h3{
+  height: 30px;
+  padding: 8px;
+}
+
+/* .contenedor{
+  width: 98%;
+  /* height: 350px;
+  margin: 0 auto;
+  padding: 5px;
+  margin: auto;
+} */
+.contenedor {
+  max-width: 1100px;
+  background-color: #fff;
+  border: 1px solid #cfd8dc;
+  border-radius: 8px;
+  padding: 25px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+/****************************************ESTRUCTURA BASICA***********************/
+.cabecera{
+  display: flex;
+  justify-content: space-around;
+}
+
+.cabecera-col{
+  display: flex;
+  flex-direction: column;
+}
+
+.sepa-1{
+  height: 25px;
+}
+.sepa-2{
+  height: 50px;
+}
+.sepa-1{
+  height: 75px;
+}
+
+.grid-col{
+  display: grid;
+}
+
+/********************************************CAMPOS TEXTOS***********************/
+
+input[type=text], input[type=number], input[type=password], select {
+  width: 55%;
+  padding: 3px 10px;
+  margin: 5px 0;
+  display: inline-block;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+/***************************************************BOTONES***********************/
+input[type=button],
+input[type=submit] {
+
+  border: none;
+  border-radius: 5px 15px;
+  color: #fff;
+  padding: 10px 30px;
+  text-decoration: none;
+  margin: 4px 2px;
+  cursor: pointer;
+}
+.save{
+  background-color: #62529c;
+}
+.save:hover{
+  background-color: #58498f;
+}
+.update{
+  background-color: #2E7BFF;
+}
+.update:hover{
+  background-color: #1f6df5;
+}
+.delete{
+  background-color: red;
+}
+.delete:hover{
+  background-color: #862323;
+}
+
+
+/*******************************************TABLAS GRID*******************************/
+/* .panel-heading {
+  height: 3rem;
+  display: flex;
+} */
+.panel-h {
+  background-color: #969593;
+  height: 75px;
+  padding-top: 8px;
+  padding-left: 15px;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+
+  color: white;
+}
+.panel-heading-boton {
+  margin: 1rem 0 0 2rem;
+}
+
+.panel-heading>h4 {
+  color: #eeeeee;
+}
+.formulario-Listas {
+  padding-top: .8rem;
+  color: white;
+  margin-bottom: 1rem;
+}
+.formulario-Listas .campo-buscar {
+  display: flex;
+}
+.formulario-Listas .campo-buscar label {
+  margin-right: 1rem;
+}
+.heading {
+  margin-top: -.5rem;
+  padding-top: .1rem;
+  padding-left: 2.2rem;
+  background: rgba(230, 230, 230, 1);
+  background: -moz-linear-gradient(left, rgba(230, 230, 230, 1) 0%, rgba(230, 230, 230, 1) 2%, rgba(230, 230, 230, 1) 17%, rgba(227, 222, 227, 1) 39%, rgba(222, 222, 222, 1) 100%);
+  background: -webkit-gradient(left top, right top, color-stop(0%, rgba(230, 230, 230, 1)), color-stop(2%, rgba(230, 230, 230, 1)), color-stop(17%, rgba(230, 230, 230, 1)), color-stop(39%, rgba(227, 222, 227, 1)), color-stop(100%, rgba(222, 222, 222, 1)));
+  background: -webkit-linear-gradient(left, rgba(230, 230, 230, 1) 0%, rgba(230, 230, 230, 1) 2%, rgba(230, 230, 230, 1) 17%, rgba(227, 222, 227, 1) 39%, rgba(222, 222, 222, 1) 100%);
+  background: -o-linear-gradient(left, rgba(230, 230, 230, 1) 0%, rgba(230, 230, 230, 1) 2%, rgba(230, 230, 230, 1) 17%, rgba(227, 222, 227, 1) 39%, rgba(222, 222, 222, 1) 100%);
+  background: -ms-linear-gradient(left, rgba(230, 230, 230, 1) 0%, rgba(230, 230, 230, 1) 2%, rgba(230, 230, 230, 1) 17%, rgba(227, 222, 227, 1) 39%, rgba(222, 222, 222, 1) 100%);
+  background: linear-gradient(to right, rgba(230, 230, 230, 1) 0%, rgba(230, 230, 230, 1) 2%, rgba(230, 230, 230, 1) 17%, rgba(227, 222, 227, 1) 39%, rgba(222, 222, 222, 1) 100%);
+  filter: progid: DXImageTransform.Microsoft.gradient( startColorstr='#e6e6e6', endColorstr='#dedede', GradientType=1);
+  height: 1.5rem;
+  color: #000000;
+}
+.panel-interno {
+  display: grid;
+  grid-template-rows: 10px 2fr;
+}
+.contador {
+  padding-left: 2.2rem;
+  color: black;
+}
+.table-list {
+  width: 100%;
+}
+
+ul.pagination {
+  display: inline-block;
+  padding: 0;
+  margin: 0;
+}
+
+ul.pagination li {display: inline;}
+
+ul.pagination li a {
+  color: black;
+  float: left;
+  padding: 8px 16px;
+  text-decoration: none;
+  border-radius: 5px;
+}
+
+ul.pagination li a.active {
+  background-color: #4CAF50;
+  color: white;
+  border-radius: 5px;
+}
+
+/* =================================================== Contenedor tabla ========================================== */
+.tabla-container {
+  background-color: white;
+  border-radius: 10px;
+  border: 1px solid #ccd6e0;
+  margin-top: 15px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  padding: 15px;
+}
+
+/* ===== Tabla con CSS Grid ===== */
+.table-grid {
+  display: grid;
+  grid-template-columns: 40px 1fr 1fr 1fr 1fr 1fr 1fr 40px;
+  align-items: center;
+  border-bottom: 1px solid #e0e0e0;
+  padding: 8px 10px;
+}
+
+.table-grid.header {
+  background-color: #e8f0fe;
+  font-weight: 600;
+  border-bottom: 2px solid #b0bec5;
+}
+
+.table-grid.header i {
+  font-size: 16px;
+  color: #005da3;
+}
+
+.table-grid:hover:not(.header) {
+  background-color: #f8fbff;
+}
+
+/* ===== Celdas ===== */
+.table-grid span {
+  display: block;
+  font-size: 14px;
+  text-align: left;
+}
+
+input[type="checkbox"] {
+  transform: scale(1.3);
+  cursor: pointer;
+}
+
+/* ===== Acciones ===== */
+.acciones i {
+  color: #c0392b;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.2s;
+}
+
+.acciones i:hover {
+  color: #922b21;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 750px) {
+  .table-grid {
+    grid-template-columns: 30px repeat(3, 1fr) 60px;
+  }
+
+  .table-grid.header {
+    font-size: 13px;
+  }
+}
+
+
+/*******************************************************************************************/
+/*                                   DECORATIVOS LOADER                                    */
+.loader-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.45); /* fondo oscuro semi transparente */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+/* Cuando se activa, aparece */
+.loader-overlay.active {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* Loader circular */
+.loader {
+  width: 70px;
+  height: 70px;
+  border: 8px solid #d6d6d6;
+  border-top-color: #007bff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Contenido de tu app (solo para ejemplo) */
+.app-content {
+  padding: 20px;
+}
+
+/*******************************************************************************************/
+/*                                   ******************                                    */

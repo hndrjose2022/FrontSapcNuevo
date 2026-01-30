@@ -1,0 +1,215 @@
+h2 {
+  color: #0b2c4d;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.contenedor {
+  max-width: 1300px;
+  margin: auto;
+  background-color: #fff;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* === BLOQUE INFORMACIÓN === */
+.info-box {
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 0 3px rgba(0, 0, 0, 0.1);
+  margin-bottom: 25px;
+}
+
+.info-header {
+  background-color: #005799;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 15px;
+  font-weight: 600;
+}
+
+.btn-refrescar {
+  background-color: #f1f1f1;
+  color: #000;
+  border: none;
+  border-radius: 5px;
+  padding: 5px 12px;
+  cursor: pointer;
+  font-style: italic;
+  transition: 0.3s;
+}
+
+.btn-refrescar:hover {
+  background-color: #e0e0e0;
+}
+
+/* GRID de datos */
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  padding: 15px;
+  background-color: #e1e1e1;
+}
+
+.info-grid label {
+  font-weight: 600;
+}
+
+.info-grid input {
+  width: 100%;
+  padding: 6px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+}
+
+/* === LISTADO === */
+.listado-header {
+  background-color: #e4e4e4;
+  font-weight: 600;
+  padding: 10px 15px;
+  border-bottom: 2px solid #ccc;
+}
+
+.num-registros {
+  margin-top: 10px;
+  font-weight: 600;
+}
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  font-size: 0.95rem;
+}
+
+.tabla th,
+.tabla td {
+  border-bottom: 1px solid #ddd;
+  padding: 8px;
+  text-align: center;
+}
+
+.tabla thead {
+  background-color: #f5f5f5;
+}
+
+.tabla tr:hover {
+  background-color: #f9f9f9;
+}
+
+.acciones button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 1.1rem;
+  margin: 0 4px;
+}
+
+.btn-edit {
+  color: #2574a9;
+}
+
+.btn-edit:hover {
+  color: #1b4f72;
+}
+
+.btn-delete {
+  color: #c0392b;
+}
+
+.btn-delete:hover {
+  color: #922b21;
+}
+
+.text-warning {
+  color: #ff9900;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 1000px) {
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tabla th,
+  .tabla td {
+    font-size: 0.85rem;
+  }
+}
+
+
+.toggle-btn {
+  background-color: #004c99;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 18px;
+  font-size: 15px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 1rem;
+}
+
+.toggle-btn:hover {
+  background-color: #007bff;
+}
+
+.formulario {
+  background: white;
+  padding: 1rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  display: none; /* Oculto al iniciar */
+  transition: all 0.3s ease;
+}
+
+/* GRID DEL FORMULARIO */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  align-items: center;
+}
+
+label {
+  font-weight: 500;
+}
+
+input, select {
+  width: 100%;
+  padding: 6px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.btn-guardar {
+  background-color: #004c99;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  grid-column: span 1;
+}
+
+.btn-guardar:hover {
+  background-color: #007bff;
+}
+
+/* Transición suave al mostrar/ocultar */
+.formulario.show {
+  display: block;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: scaleY(0.9);}
+  to {opacity: 1; transform: scaleY(1);}
+}

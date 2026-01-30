@@ -1,0 +1,47 @@
+ <div class="contenedor">
+
+    <div class="info-box">
+      <div class="info-header">
+        <span><i class="fa-solid fa-circle-info"></i> Información</span>
+        <button class="btn-refrescar" ><i class="fa-solid fa-rotate-right"></i> Refrescar</button>
+      </div>
+
+      <div class="info-grid">
+        <form [formGroup]="cliente" class="formGroup">
+            <label for="cliente">Cliente</label>
+            <select (ngModelChange)="onChange($event)" name="Idcliente" id="Idcliente" formControlName="Idcliente">
+                <option value="">--- Elija el Cliente --- </option>
+                <option [value]="item.IdCliente" *ngFor="let item of Clientes" >{{ item.Nombre }}</option>
+            </select>
+        </form>
+        <div>
+          <label>Buscar</label>
+          <input type="text" placeholder='"ejemplo: campo:Lote valor:525xxx"' />
+        </div>
+      </div>
+    </div>
+
+    <div class="listado-container">
+        <!-- Encabezado -->
+        <div class="encabezado">
+          <input type="checkbox">
+          <span>LISTADO DE ESTILOS</span>
+        </div>
+
+        <div style="height:480px; overflow: scroll;">
+          <!-- Item 1 -->
+          <div class="item" *ngFor="let item of data">
+            <input type="checkbox">
+            <div class="img-placeholder"><img [src]=" item.Imagenes | imgestilo " alt="Avatar" style="width:100%"></div>
+            <span routerLink="/dashboard/edit-estilo" [queryParams]="{id:item.Id}">ESTILO: {{item.Estilo}}</span>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="item">
+            <input type="checkbox">
+            <div class="img-placeholder"><i class="fa-regular fa-image"></i></div>
+            <span>ESTILO: ------- </span>
+          </div>
+        </div>
+    </div>
+ </div>

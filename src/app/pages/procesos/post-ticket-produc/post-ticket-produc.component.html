@@ -1,0 +1,108 @@
+<div class="contenedor" style="height:810px; overflow: scroll;">    
+    <div class="page">
+        <h2>POST TICKETS PRODUCION</h2>
+
+
+        <div class="form-row">
+            <!-- Select Departamentos -->
+            <div class="field">
+                <label for="departamento">Departamento</label>
+                <select id="departamento">
+                    <option value="0">-- Seleccione --</option>
+                    <option [value]="item.Id" *ngFor="let item of areaSel" id="departamento">{{ item.NomArea }}</option>
+                </select>
+            </div>
+            <!-- Select Equipos -->
+            <div class="field"> 
+                <label for="equipo">Equipos</label>
+                <select id="equipo">
+                    <option value="0">-- Seleccione --</option>
+                    <option [value]="item.IdEquipo" *ngFor="let item of equipos" id="equipo">{{ item.Nombre_Equipo }}</option>
+                </select>
+            </div>
+            <div class="field">
+                <label for="Estado">Estado Ticket</label>
+                <select id="estado">
+                    <option value="0">-- Seleccione --</option>
+                    <option [value]="item.Idestado" *ngFor="let item of EstadoSel" id="estado">{{ item.NombreEstado }}</option>
+                </select>
+            </div>
+            <!-- Botón -->
+            <div class="field button-field">
+                <button type="button" (click)="SalvarDatos()">Salvar</button>
+            </div>
+        </div>
+
+        <div class="scan-bar">
+            <label>Código de barras</label>
+            <input
+            type="text"
+            [(ngModel)]="barcodeInput"
+            (keydown.enter)="onScanEnter()"
+            placeholder="Escanea y presiona Enter"
+            autofocus
+            />
+            <button type="button" (click)="onScanEnter()">Agregar</button>
+            <button type="button" class="ghost" (click)="limpiar()">Limpiar</button>
+        </div>
+
+        <div class="msg" *ngIf="mensaje">{{ mensaje }}</div>
+
+        <div class="layout">
+            <!-- Lista detallada -->
+            <div class="card">
+                <div class="table">
+                    <div class="row header">
+                        <div>Ticket</div>
+                        <div>Talla</div>
+                        <div>Color</div>
+                        <div>Cantidad</div>
+                        <div class="num"># De</div>
+                        <div class="num"># Ticket</div>
+                        <div class="center">Acción</div>
+                    </div>
+
+                    <ng-container *ngFor="let l of lineas; trackBy: trackByCodigo">
+                        <div class="row">
+                            <div class="mono">{{ l.IdTicket }}</div>
+                            <div>{{ l.talla }}</div>
+                            <div>{{ l.color }}</div>
+                            <div>{{ l.CantidadPcs }}</div>
+                            <div class="num">{{ l.Num_Ticket }}</div>
+                            <div class="num">{{ l.Tot_Tickets }}</div>
+                            <div class="center">
+                                <button type="button" class="danger" >🗑</button>
+                            </div>
+                        </div>
+                    </ng-container>
+
+                    <div class="empty" *ngIf="lineas.length === 0">
+                    Escanea un producto para empezar…
+                    </div>
+                </div>
+            </div>
+
+            <!-- Totales -->
+            <div class="card totals">
+            <h3>Totales</h3>
+            <!-- <div class="tot-row">
+                <span>Subtotal</span>
+                <b>0 </b>
+            </div>
+            <div class="tot-row">
+                <span>Impuesto (0%)</span>
+                <b>0</b>
+            </div> -->
+            <div class="tot-row grand">
+                <span>Total</span>
+                <b>0</b>
+            </div>
+
+            <p class="hint">
+                Tip: el lector suele mandar Enter al final. Si no, usa el botón “Agregar”.
+            </p>
+            </div>
+        </div>
+    </div>
+
+</div>

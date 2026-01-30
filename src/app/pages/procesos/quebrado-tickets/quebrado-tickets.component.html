@@ -1,0 +1,109 @@
+  <div id="loader-overlay" class="loader-overlay" [class.active]="loader">
+    <div class="loader"></div>
+  </div>
+
+<div class="contenedor" style="height:750px; overflow: scroll;">
+    <h2>QUIEBRE DE TICKETS</h2>
+
+    <!-- Formulario principal -->
+    <form [formGroup]="folderorder" class="formulario">
+      <label>Ingrese el Nuevo Folder</label>
+      <input type="text" id="folder" formControlName="folder" />
+
+      <label>Cliente</label>
+      <select name="Idcliente" id="Idcliente" formControlName="Idcliente">
+            <option value="">--- Elija el Cliente --- </option>
+            <option [value]="item.IdCliente" *ngFor="let item of Clientes" >{{ item.Nombre }}</option>
+      </select>
+
+      <p>El Último Número de Folder creado es: <strong>{{this.folder}}</strong></p>
+      <p *ngIf="campoNoValido('folder')">El Folder es Obligatorio</p>
+    </form>
+
+    <!-- Barra de información -->
+    <div class="info-bar">
+      <div class="info-header">
+        <span><i class="fa-solid fa-circle-info"></i> Información</span>
+        <button class="btn-refrescar" (click)="this.obtenerDataStatus()"><i class="fa-solid fa-rotate-right"></i> Refrescar</button>
+      </div>
+      <div class="info-filtro">
+        <form [formGroup]="folderorder" class="formulario-Listas">
+            <input type="date" min="2020-01-01" max="2035-12-31" value="2025-10-09" formControlName="fechaRegistro"/>
+        </form>
+      </div>
+    </div>
+
+    <!-- Listado -->
+    <div class="tabla-contenedor" style="height:400px; overflow: scroll;">
+      <div class="tabla-header">Listado de la Factura</div>
+
+      <table class="tabla-tickets">
+        <thead>
+          <tr>
+            <th><i class="fa-solid fa-list"></i>
+                <input class="allchk" type="checkbox" (click)="AllChecked()" />
+            </th>
+            <th>IdColor</th>
+            <th>Id</th>
+            <th>Dispo</th>
+            <th>P.O.</th>
+            <th>Estilo</th>
+            <th>Color</th>
+            <th>Talla</th>
+            <th>Lote</th>
+            <th>Cant. Piezas</th>
+            <th>Cliente</th>
+            <th>Fecha</th>
+            <th>Acción</th>
+          </tr>
+        </thead>
+        <tbody id="registros-lista">
+          <tr *ngFor="let item of this.data; index as i;">
+            <td><input value="{{item.IdRegisto}}" type="checkbox" id="{{ i }}"/></td>
+            <td><input value="{{item.Idcolor}}" type="checkbox" id="color{{ i }}"/></td>
+            <td  hidden> {{item.IdRegisto}} </td>
+            <td>{{item.IdRegisto}}</td>
+            <td>{{ item.Dispo }}</td>
+            <td>{{ item.PO }}</td>
+            <td>{{ item.Estilo }}</td>
+            <td>{{ item.Color }}</td>
+            <td id="{{ item.Talla }}">{{ item.Talla }}</td>
+            <td>{{ item.Lote }}</td>
+            <td>{{ item.CantPCS }}</td>
+            <td>{{ item.Nombre }}</td>
+            <td>{{ item.FechRecibo.split("T")[0] }}</td>
+            <td id="accion" *ngIf="item.statusCashError === 'X'" routerLink="/dashboard/printError" > <!-- [queryParams]="{id:item.IdRegisto}" --> 
+                <i class="fa-solid fa-triangle-exclamation color-warning"></i> Ver..
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="contenedor-form">
+        <div class="form-grid">
+            <div class="campo">
+                <label for="comentario">COMENTARIO:</label>
+                <input type="text" id="comentario" placeholder="Escriba un comentario..." />
+            </div>
+
+            <div class="procesar">
+                <h3>Procesar Información</h3>
+            </div>
+
+            <div class="boton">
+                <button class="btn-enviar">
+                <i class="fa-solid fa-paper-plane"></i> Enviar
+                </button>
+            </div>
+        </div>
+    </div>
+  </div>
+<script>
+  function showLoader() {
+    document.getElementById("loader-overlay").classList.add("active");
+  }
+
+  function hideLoader() {
+    document.getElementById("loader-overlay").classList.remove("active");
+  }
+</script>

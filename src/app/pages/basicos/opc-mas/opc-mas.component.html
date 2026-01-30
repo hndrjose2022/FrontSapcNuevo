@@ -1,0 +1,156 @@
+<div class="container">
+    <!-- Barra de pestañas -->
+    <div class="tabs">
+      <div class="tab active" data-tab="rauchbier">Procesos</div>
+      <div class="tab" data-tab="dunkles-bock">Programas</div>
+      <div class="tab" data-tab="helles-bock">Clientes</div>
+      <div class="tab" data-tab="vienna">Areas</div>
+    </div>
+
+        <!---------------- BASES -------------------->
+    <div id="rauchbier" class="tab-content active">
+      <div class="container">
+          <h2>PROCESOS</h2>
+          <form [formGroup]="proceso" class="form-grid">
+            <label for="proceso">Proceso:</label>
+            <input  formControlName="Id" class="Id" style="visibility: hidden; width: 25px;" >
+            <input type="text" name="proceso" class="proceso" formControlName="proceso" >
+            <!-- Botón Add -->
+            <div></div>
+            <button type="button" class="btn-add" (click)="limpiar()"><i class="fa-solid fa-plus"></i></button>
+          </form>
+
+        <button type="submit" class="btn-save">Salvar Datos</button>
+      </div>
+      <div id="tabla-container" class="tabla-container" style="height:280px; overflow: scroll;">
+          <!-- Encabezado -->
+          <div class="table-grid header">
+            <span>##</span>
+            <span>Id</span>
+            <span>Procesos</span>
+            <span>Acciones</span>
+          </div>
+
+          <div id="registros-lista"> 
+            <!-- Filas de datos -->
+            <div  class="table-grid" *ngFor="let item of this.procesos; index as i;">
+              <input value="{{item.Id}}" type="checkbox" id="{{ i }}" (click)="validarfilaProcesosr(item.nomProceso, item.Id)">
+              <span hidden>{{item.Id}}</span>
+              <span>{{ item.nomProceso }}</span>
+              <span class="acciones" (click)="eliminarProcesos(item.Id)"><i class="fa-solid fa-trash"></i></span>
+            </div>
+          </div>
+      </div>
+    </div>
+    <!---------------- PROGRAMAS -------------------->
+    <div id="dunkles-bock" class="tab-content">
+        <div class="container">
+          <h2>PROGRAMAS</h2>
+          <form [formGroup]="programa" class="form-grid">
+            <label for="color">Programa:</label>
+            <input  formControlName="Id" class="Id" style="visibility: hidden; width: 0px;" >
+            <input type="text" name="Campo1" class="Campo1" formControlName="Campo1">
+            <!-- Botón Add -->
+            <div></div>
+            <button type="button" class="btn-add" (click)="limpiar()"><i class="fa-solid fa-plus"></i></button>
+          </form>
+
+         <button type="submit" class="btn-save">Salvar Datos</button>
+        </div>
+        <div id="tabla-container" class="tabla-container" style="height:280px; overflow: scroll;">
+          <!-- Encabezado -->
+          <div class="table-grid header">
+            <span>##</span>
+            <span>ID</span>
+            <span>Nombre</span>
+            <span>Acciones</span>
+          </div>
+
+          <div id="registros-lista"> 
+            <!-- Filas de datos -->
+            <div  class="table-grid" *ngFor="let item of this.programas; index as i;">
+              <input value="{{item.Id}}" type="checkbox" id="{{ i }}" (click)="validarfilaProgramas(item.Campo1, item.Id)">
+              <span hidden>{{item.Id}}</span>
+              <span>{{ item.Campo1 }}</span>
+              <span class="acciones" (click)="eliminarProgramas(item.Id)"><i class="fa-solid fa-trash"></i></span>
+            </div>
+          </div>
+      </div>
+    </div>
+    <!---------------- CLIENTES -------------------->
+    <div id="helles-bock" class="tab-content">
+        <div class="container">
+          <h2>Clientes</h2>
+          <form [formGroup]="programa" class="form-grid">
+            <label for="Nombre">Cliente:</label>
+            <input type="text" class="IdCliente" name="IdCliente"  formControlName="IdCliente" style="visibility: hidden; width: 1px;">
+            <input type="text" class="Nombre" name="Nombre" id="Nombre" formControlName="Nombre" >
+            <label for="Direccion">Direccion:</label>
+            <div></div>
+            <input type="text" class="Direccion" name="Direccion" id="Direccion" formControlName="Direccion" >
+            <!-- Botón Add -->
+            <div></div>
+            <button type="button" class="btn-add" (click)="limpiar()"><i class="fa-solid fa-plus"></i></button>
+          </form>
+
+         <button type="submit" class="btn-save">Salvar Datos</button>
+        </div>
+        <div id="tabla-container" class="tabla-container" style="height:280px; overflow: scroll;">
+          <!-- Encabezado -->
+          <div class="table-grid header">
+            <span>##</span>
+            <span>ID</span>
+            <span>Cliente</span>
+            <span>Direccion</span>
+            <span>Acciones</span>
+          </div>
+
+          <div id="registros-lista"> 
+            <!-- Filas de datos -->
+            <div  class="table-grid" *ngFor="let item of this.clientes; index as i;">
+              <input value="{{item.IdCliente}}" type="checkbox" id="{{ i }}" (click)="validarfilaClientes(item.Nombre, item.Direccion, item.IdClienteCliente)">
+              <span hidden>{{item.IdCliente}}</span>
+              <span>{{ item.Nombre }}</span>
+              <span>{{ item.Direccion }}</span>
+              <span class="acciones" (click)="eliminarClientes(item.IdCliente)"><i class="fa-solid fa-trash"></i></span>
+            </div>
+       </div>
+      </div>
+    </div>
+
+    <!---------------- AREAS -------------------->
+    <div id="vienna" class="tab-content active">
+      <div class="container">
+          <h2>AREAS</h2>
+          <form [formGroup]="area" class="form-grid">
+            <label for="NomArea">Area:</label>
+            <input type="text" class="Id" name="Id"  formControlName="Id" style="visibility: hidden; width: 20px;">
+            <input type="text" class="NomArea" name="NomArea" id="NomArea" formControlName="NomArea" >
+            <!-- Botón Add -->
+            <div></div>
+            <button type="button" class="btn-add" (click)="limpiar()"><i class="fa-solid fa-plus"></i></button>
+          </form>
+
+        <button type="submit" class="btn-save">Salvar Datos</button>
+      </div>
+      <div id="tabla-container" class="tabla-container" style="height:280px; overflow: scroll;">
+          <!-- Encabezado -->
+          <div class="table-grid header">
+            <span>##</span>
+            <span>Id</span>
+            <span>Areas</span>
+            <span>Acciones</span>
+          </div>
+
+          <div id="registros-lista"> 
+            <!-- Filas de datos -->
+            <div  class="table-grid" *ngFor="let item of this.areas; index as i;">
+              <input value="{{item.Id}}" type="checkbox" id="{{ i }}" (click)="validarfilaAreas(item.NomArea, item.Id)">
+              <span hidden>{{item.Id}}</span>
+              <span>{{ item.NomArea }}</span>
+              <span class="acciones" (click)="eliminarArea(item.Id)"><i class="fa-solid fa-trash"></i></span>
+            </div>
+          </div>
+      </div>
+    </div>
+</div>

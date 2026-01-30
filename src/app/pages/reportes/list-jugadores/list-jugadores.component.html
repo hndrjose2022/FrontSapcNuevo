@@ -1,0 +1,52 @@
+<div class="contenedor">
+
+    <div >
+        <h3>Listado por Equipos</h3>
+    </div>
+    <div class="cabecera">
+        <div class="select-1">
+            <label>Equipo: </label>
+            <select  class="form" name="depto" id="depto" >     
+                <option> Equipos </option>
+                <option value="{{item.Id_equipo}}" *ngFor="let item of this.Equipos; index as i;" >{{ item.nombre_equipo }}</option>
+            </select>
+        </div>
+
+    </div>
+    <div class="panel-body" style="width: 900px; height:455px; ">
+        <table class="table-list" >
+            <thead>
+                <tr>
+                    <th class="col_S"> <input class="allchk" type="checkbox"  ></th>
+                    <th class="col_M">Codigo</th>
+                    <th class="col_Xl">Nombre</th>
+                    <th class="col_XXl">Apellido</th>
+                    <th class="col_Xl">Carnet</th>
+                <tr>
+            </thead>
+            <tbody id="registros-lista">
+                <tr id=""  *ngFor="let item of this.Data; index as i;">
+                    <td class="col_S" align="center" id="list-grid{{i}}" >
+                        <input value="{{item.Id_Empleado}}" type="checkbox" id="{{ i }}">
+                    </td>                                  
+                    <td class="col_M"> {{item.Id_Empleado}} </td>    
+                    <td class="col_Xl"> {{ item.nombre }} </td>
+                    <td class="col_XXl"> {{ item['apellido'] }} </td>
+                    <td class="col_Xl"> {{ item.nombre_depto }} </td>
+                    <td class="col_Xl" *ngIf="item.seccion === 'N'"> NOCHE </td>
+                    <td class="col_Xl" *ngIf="item.seccion === 'D'"> DIA </td>
+                    <td class="col_XXXl"> 
+                        <input style="width: 0px; visibility: collapse;" type="text" class="codEmplsecc" id="codsecc{{ i }}" required>
+                        <input type="text" class="codEmpl" id="codsal{{ i }}" required>
+                        <input type="text" class="codEmplXhor" id="codxho{{ i }}" required>
+                    </td>
+
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="botones">
+        <!--<input type="submit" class="save" value="Guardar"> -->
+    </div>
+</div>
+

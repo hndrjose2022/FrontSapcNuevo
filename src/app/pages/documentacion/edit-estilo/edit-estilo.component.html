@@ -1,0 +1,121 @@
+ <div class="form-container" style="height:710px; overflow: scroll;">
+  <div >
+        <form [formGroup]="estilo" class="formulario2" *ngIf="this.data[0] != undefined">
+      <!-- Formulario principal -->
+      <div class="form-grid">
+        <!-- Izquierda -->
+        <div class="form-left">
+          <label for="estilo">Estilo:</label>
+          <input type="text" name="estilos" id="estilos" formControlName="estilos" [(ngModel)]="data[0].Estilo" required>
+
+         <label for="tipo">Tipo de Camisa:</label>
+         <div>
+            <input [(ngModel)]="data[0].TipoCamisa" formControlName="IdtipoCamisa" style="visibility: hidden; width: 5px;" >
+            <input *ngIf="this.banderaSelect !== true" type="text" name="tipoCamisa"  id="tipoCamisa" formControlName="tipoCamisa" [(ngModel)]="data[0].Discripcion" (mouseover)="validar()">
+            <select *ngIf="this.banderaSelect === true" class="form" name="tipoCamisa" id="tipoCamisa" formControlName="IdtipoCamisa" >
+               <option [value]="item.Id" *ngFor="let item of camisas" >{{item.Discripcion}}</option>
+            </select>
+         </div>
+
+          <label for="cliente">Cliente:</label>
+          <div>
+              <input [(ngModel)]="data[0].cliente" formControlName="cliente" style="visibility: hidden; width: 5px;" >
+              <input *ngIf="this.banderaSelect !== true" type="text" name="nombrecliente"  id="nombrecliente" formControlName="nombrecliente" [(ngModel)]="data[0].Nombre" (mouseover)="validar()">
+              <select *ngIf="this.banderaSelect === true" class="form" name="nombrecliente" id="nombrecliente" formControlName="cliente" >
+                <option [value]="item.IdCliente" *ngFor="let item of clientes" >{{item.Nombre}}</option>
+              </select>
+          </div>
+
+          <div></div>
+          <div class="opciones">
+                <div>
+                    <input  type="radio" id="{{optRadios[0].hombre}}" value="{{optRadios[0].hombre}}" name="contact" (click)="mostrar(optRadios[0].hombre)">
+                    <label for="normal">Hombre</label>
+                </div>
+                <div>
+                    <input type="radio" id="{{optRadios[1].mujer}}" value="{{optRadios[1].mujer}}" name="contact" (click)="mostrar(optRadios[1].mujer)">
+                    <label for="basico">Mujer</label>
+                </div>
+                <div>
+                    <input type="radio" id="{{optRadios[2].nino}}" value="{{optRadios[2].nino}}" name="contact" (click)="mostrar(optRadios[2].nino)">
+                    <label for="premium">Niño</label>
+                </div>
+                <div>
+                    <input type="radio" id="{{optRadios[3].unisex}}" value="{{optRadios[3].unisex}}" name="contact" (click)="mostrar(optRadios[3].unisex)">
+                    <label for="premium">Unisex</label>
+                </div>
+          </div>
+
+          <div></div>
+          <button class="btn-guardar" type="submit" (click)="enviarData()">Salvar Datos</button>
+        </div>
+
+        <!-- Derecha -->
+        <div class="form-right">
+          <div class="img-preview">
+            <img [src]="data[0].Imagenes | imgestilo" alt="">
+          </div>
+          <label>Suba una Imagen</label>
+          <input #archivo type="file" multiple class="boton-file" (change)="capturarArchivo($event)" value="Archivo">
+        </div>
+      </div>
+      </form>
+    <form [formGroup]="cargas">
+      <!-- Tallas -->
+      <div class="tallas-container">
+            <div *ngFor="let item of tallas; index as i;" class="box">
+                 <label><input  value="{{item.talla}}" id="box{{i}}" class="cajas" type="checkbox" (click)="adArray(item.talla)"></label>
+                 <label for="normal"> {{item.talla}} Cant. PCS: </label>
+                 <label for=""><input  type="text" class="{{item.talla}}" id="cant{{i}}"  value="0" style="height: 16px; width: 50px;"></label>
+            </div>
+      </div>
+    
+
+      <!-- Colores -->
+      <div class="color-section">
+        <label>Color:
+           <select class="list-box" name="color" id="color" formControlName="color">
+              <option value="">--- Colores --- </option>
+              <option [value]="item.Idcolor" *ngFor="let item of coloresData" >{{item.NombreColor}}</option>
+           </select>
+        </label>
+
+        <label>Base Color:
+           <select (ngModelChange)="onChange($event)" class="list-box" name="idBase" id="idBase" formControlName="idBase">
+               <option value="">--- Base Color --- </option>
+               <option [value]="item.IdBase" *ngFor="let item of bases" >{{item.Descripcion}}</option>
+           </select>
+        </label>
+      </div>
+    </form>
+  </div>
+   <button class="btn-generar" (click)="procesarData()"><i class="fa-solid fa-plus-circle"></i> Generar Cargas</button>
+
+  <div id="tabla-container" class="tabla-container" style="height:280px; overflow: scroll;">
+    <!-- Encabezado -->
+    <div class="table-grid header">
+      <input class="allchk" type="checkbox" (click)="AllChecked()">
+      <span><i class="fa-regular fa-file-lines"></i></span>
+      <span>Color</span>
+      <span>Base</span>
+      <span>Talla</span>
+      <span>NPiezas</span>
+      <span>Acciones</span>
+    </div>
+
+    <div id="registros-lista"> 
+      <!-- Filas de datos -->
+      <div  class="table-grid" *ngFor="let item of this.carga; index as i">
+        <input value="{{item.Id}}" type="checkbox" id="{{ i }}" (click)="adArrayCargas(item.Id)">
+        <span hidden>{{item.Id}}</span>
+        <span>{{ item.NombreColor }}</span>
+        <span>{{ item.Base }}</span>
+        <span>{{ item.Talla }}</span>
+        <span>{{ item.Piezas }}</span>
+        <span class="acciones" (click)="eliminarFila(item.Id)"><i class="fa-solid fa-trash"></i></span>
+      </div>
+    </div>
+  </div>
+
+
+  </div>

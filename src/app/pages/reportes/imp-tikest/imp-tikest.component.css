@@ -1,0 +1,269 @@
+h1 {
+  font-size: 22px;
+  margin-bottom: 15px;
+}
+
+/* ====== CONTENEDOR PRINCIPAL ====== */
+.app {
+  max-width: 1100px;
+  margin: 0 auto;
+  background-color: #fff;
+  border-radius: 8px;
+  border: 1px solid #cfd8dc;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  padding: 20px 25px 30px;
+}
+
+/* ====== FILTROS SUPERIORES ====== */
+.filters {
+  display: grid;
+  grid-template-columns: repeat(3, auto) auto 1fr;
+  column-gap: 15px;
+  align-items: center;
+  font-size: 14px;
+}
+
+.filters label {
+  cursor: pointer;
+}
+
+.filters a {
+  color: #0066cc;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.filters a:hover {
+  text-decoration: underline;
+}
+
+/* ====== BUSCADOR ====== */
+.search-row {
+  display: grid;
+  grid-template-columns: auto 1fr 155px 120px;
+  column-gap: 10px;
+  align-items: center;
+  margin: 15px 0 20px;
+}
+
+.search-row span {
+  font-weight: 700;
+}
+
+.search-row input {
+  padding: 6px 8px;
+  border-radius: 4px;
+  border: 1px solid #b0bec5;
+  font-size: 14px;
+}
+
+.btn-primary {
+  background-color: #005da3;
+  color: #fff;
+  border: none;
+  padding: 8px 25px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 0 #004377;
+  transition: background .2s;
+}
+
+.btn-primary:hover {
+  background-color: #004377;
+}
+
+/* ====== TARJETA PRINCIPAL ====== */
+.card {
+  width: 935px;
+  height: 430px; /* Altura total fija */
+  border: 1px solid #000;
+  background-color: #fff;
+  display: grid;
+  grid-template-rows: 100px 1fr;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  margin-bottom: 10px;
+}
+
+/* ====== ENCABEZADO ====== */
+.card-header {
+  display: grid;
+  grid-template-columns: 2fr 0.8fr;
+  border-bottom: 2px solid #000;
+}
+
+.header-info {
+  height: 50%;
+  padding: 8px 10px;
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  gap: 10px 20px;
+  align-items: start;
+  font-size: 14px;
+}
+
+.header-info span strong {
+  font-weight: bold;
+}
+
+/* Imagen */
+.header-image {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-left: 1px solid #000;
+  background-color: #fafafa;
+}
+
+.header-image img {
+  width: 60%;
+  height: 75%;
+  object-fit: contain;
+  border: 1px solid #aaa;
+  border-radius: 4px;
+}
+
+/* ====== CUERPO ====== */
+.card-body {
+  display: grid;
+  grid-template-columns: 2fr 1.3fr;
+  gap: 10px;
+  padding: 8px 10px;
+}
+
+/* LADO IZQUIERDO (DETALLE Y OBSERVACIÓN) */
+.left-column {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 6px;
+}
+
+/* INFORMACIÓN PRINCIPAL */
+.info-table {
+  border: 1px solid #000;
+  font-size: 13px;
+}
+
+.info-table div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid #000;
+}
+
+.info-table div:last-child {
+  border-bottom: none;
+}
+
+.info-table span {
+  padding: 2px 4px;
+  border-right: 1px solid #000;
+}
+
+.info-table span:last-child {
+  border-right: none;
+}
+
+/* TABLA DE GENERO Y TICKET */
+.sub-table {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr) 1.2fr 1fr;
+  border: 1px solid #000;
+  border-top: none;
+  font-size: 12px;
+  text-align: center;
+}
+
+.sub-table div {
+  padding: 3px 0;
+  border-right: 1px solid #000;
+}
+
+.sub-table div:last-child {
+  border-right: none;
+}
+
+/* OBSERVACIÓN */
+.obs-section {
+  border: 1px solid #000;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  font-size: 12px;
+}
+
+.obs-section .col {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #000;
+}
+
+.obs-section .col:last-child {
+  border-right: none;
+}
+
+.obs-section span {
+  border-bottom: 1px solid #000;
+  padding: 2px 4px;
+}
+
+/* LADO DERECHO (PLANTA Y CÓDIGO DE BARRAS) */
+.right-column {
+  display: grid;
+  grid-template-rows: 1fr 120px 90px;
+  gap: 10px;
+}
+
+.plant-section {
+  grid-row: 2 / 3;
+  padding-top: 25px;
+  border: 1px solid #000;
+  padding: 5px 10px;
+  font-size: 13px;
+}
+
+.plant-section strong {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.plant-section span {
+  display: block;
+  border-bottom: 1px solid #000;
+  margin-bottom: 2px;
+}
+
+/* CÓDIGO DE BARRAS */
+.barcode-box {
+  grid-row: 3 / 4;
+  border: 1px solid #000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 0;
+}
+
+.barcode {
+  width: 80%;
+  height: 40px;
+  background: repeating-linear-gradient(
+    to right,
+    #000,
+    #000 2px,
+    transparent 2px,
+    transparent 4px
+  );
+  margin-bottom: 5px;
+}
+
+.barcode39 {
+    margin-top: 0.3rem;
+    text-align: center;
+    font-family: 'Libre Barcode 39 Extended Text', cursive;
+    font-size: 30px;
+  }
+
+.barcode-number {
+  font-size: 62px;
+  letter-spacing: 4px;
+  font-family: 'Libre Barcode 39 Extended Text', cursive;
+}

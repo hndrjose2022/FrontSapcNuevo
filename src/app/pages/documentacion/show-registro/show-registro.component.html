@@ -1,0 +1,180 @@
+ <div class="contenedor" >
+  <div style="overflow: scroll;">
+        <h2>MANTENIMIENTO DE INGRESOS</h2>
+
+    <!-- BLOQUE DE INFORMACIÓN -->
+    <div class="info-box">
+      <div class="info-header">
+        <span><i class="fa-solid fa-circle-info"></i> Información</span>
+        <button class="btn-refrescar" (click)=" this.obtenerDataIngresos() "><i class="fa-solid fa-rotate-right"></i> Refrescar</button>
+      </div>
+
+      <div class="info-grid">
+        <div>
+          <label>Fecha Actual</label>
+          <p>9/10/2025</p>
+        </div>
+
+        <div>
+          <label>Buscar</label>
+          <input type="text" #buscador (input)="onSearch(buscador.value)" placeholder='"Ingrese El Valor a Buscar"' />
+        </div>
+      </div>
+    </div>
+
+    <!-- LISTADO -->
+    <div class="listado" style="width: 1040px; height:575px; overflow: scroll;">
+      <div class="listado-header">Listado</div>
+      <p class="num-registros">Número de Registros: <strong>14941</strong></p>
+
+      <table class="tabla" >
+        <thead>
+          <tr>
+            <th> <i class="fa-solid fa-table" ></i>
+              <input class="allchk" type="checkbox" (click)="AllChecked()"/>
+            </th>
+            <th>Id</th>
+            <th>Dispo</th>
+            <th>Lote</th>
+            <th>Estilo</th>
+            <th>PO</th>
+            <th>Color</th>
+            <th>Talla</th>
+            <th>CantPCS</th>
+            <th>IdCliente</th>
+            <th>IdProgramas</th>
+            <th>Factura</th>
+            <th>IdProceso</th>
+            <th>Fecha Recibo</th>
+            <th>Fecha Registro</th>
+            <th>Status</th>
+            <th>Urgente</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="registros-lista">
+          <tr *ngFor="let item of page; trackBy: trackByTicket index as i; " id={{i}}>
+            <td id="list-grid{{i}}">
+              <input type="checkbox" value="{{item.IdRegisto}}" id="reg{{ i }}"/>
+            </td>
+            <td>{{item.IdRegisto}}</td>
+            <td>{{ item['Dispo'] }}</td>
+            <td>{{ item.Lote }}</td>
+            <td>{{ item.Estilo }}</td>
+            <td>{{ item.PO }}</td>
+            <td>{{ item.Color }}</td>
+            <td>{{ item.Talla }}</td>
+            <td>{{ item.CantPCS }}</td>
+            <td id="cliente{{i}}"><input type="text" id="{{ i }}" value="{{item.IdCliente}}"></td>
+            <td id="programa{{i}}"><input type="text" id="{{ i }}" value="{{item.IdProgramas}}"></td>
+            <td>{{ item.FacturaOrden }}</td>
+            <td id="procesos{{i}}"><input type="text" id="{{ i }}" value="{{item.Idprocesos}}"></td>
+            <td>{{ item.FechRecibo }}</td>
+            <td>{{ item.FechaRegistro }}</td>
+            <td>{{ item.status_ing }}</td>
+            <td><i class="fa-solid fa-circle-exclamation text-warning"></i></td>
+            <td class="acciones">
+              <button class="btn-edit" routerLink="/dashboard/edit-reg" [queryParams]="{id:item.IdRegisto}"><i class="fa-solid fa-pen-to-square"></i></button>
+              <button class="btn-delete" (click)="eliminarFila(item.IdRegisto)"><i class="fa-solid fa-trash"></i></button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+           <ul class="pagination">
+            <li class="puntero"><button (click)="prev()" [disabled]="pageIndex === 0">«</button></li>
+            <li><a >Page</a></li>
+            <li><a >{{ pageIndex + 1 }}</a></li>
+            <li><a >de</a></li>
+            <li><a >{{ totalPages }}</a></li>
+            <!--<li><a class="active" href="#">2</a></li>
+            <li><a href="#">3</a></li> -->
+            <li class="puntero"><button (click)="next()" [disabled]="pageIndex >= totalPages - 1">»</button></li>
+            <!-- <li class="puntero"><a (click)="paginacion('mas')">»</a></li> -->
+       </ul>
+
+
+
+    <button class="toggle-btn" id="btnToggle">
+      <i class="fa-solid fa-chevron-down"></i> Mostrar Formulario
+    </button>
+
+  <div class="formulario" id="formContainer">
+    <h3>Salvar en Filas Seleccionadas</h3>
+
+    <form [formGroup]="registro" action="">
+      <div class="form-grid">
+        <div>
+          <label>Dispo:</label>
+          <input type="text" name="dispo" id="dispo" formControlName="dispo">
+        </div>
+        <div>
+          <label>Cliente:</label>
+              <select name="IdCliente" id="IdCliente" formControlName="IdCliente">
+                 <option value="">--- Clientes --- </option>
+                 <option [value]="item.IdCliente" *ngFor="let item of Clientes" >{{ item.Nombre }}</option>
+              </select>
+        </div>
+        <div>
+          <label>Programa:</label>
+            <select name="IdProgramas" id="IdProgramas" formControlName="IdProgramas">
+                <option value="">--- Programas --- </option>
+                <option [value]="item.Id" *ngFor="let item of programas" >{{ item.Campo1 }}</option>
+            </select>
+        </div>
+        <div>
+          <label>Factura:</label>
+          <input type="text" name="FacturaOrden" id="FacturaOrden" formControlName="FacturaOrden"  required>
+        </div>
+        <div>
+          <label>Lote:</label>
+          <input type="text" name="Lote" id="Lote" formControlName="Lote"  required>
+        </div>
+        <div>
+          <label>Estilo:</label>
+          <input type="text" name="Estilo" id="Estilo" formControlName="Estilo"  required>
+        </div>
+        <div>
+          <label>P.O.:</label>
+          <input type="text" name="PO" id="PO" formControlName="PO"  required>
+        </div>
+        <div>
+          <label>Color:</label>
+             <select name="color" id="color" formControlName="color">
+                <option value="">--- Colores --- </option>
+                <option [value]="item.NombreColor" *ngFor="let item of colores" >{{ item.NombreColor }}</option>
+             </select>
+        </div>
+        <div>
+          <label>Talla:</label>
+             <select name="Talla" id="Talla" formControlName="Talla">
+                <option value="">--- Tallas --- </option>
+                <option [value]="item.talla" *ngFor="let item of talls" >{{ item.talla }}</option>
+             </select>
+        </div>
+        <div>
+          <label>Procesos:</label>
+            <select name="Idprocesos" id="Idprocesos" formControlName="Idprocesos">
+                <option value="">--- Procesos --- </option>
+                 <option [value]="item.Id" *ngFor="let item of procesos" >{{ item.nomProceso }}</option>
+            </select>
+        </div>
+        <div>
+          <label>Fecha Recibo:</label>
+          <input type="date" min="2020-01-01" max="2030-12-31" id="FechRecibo" formControlName="FechRecibo">
+        </div>
+        <div>
+          <label>Urgente:</label>
+          <input type="text" name="urgente" id="urgente" formControlName="urgente"  required>
+        </div>
+
+        <div>
+          <button class="btn-guardar" (click)="SalvarRegistros()">
+            <i class="fa-solid fa-floppy-disk"></i> 
+            Salvar
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+  </div>

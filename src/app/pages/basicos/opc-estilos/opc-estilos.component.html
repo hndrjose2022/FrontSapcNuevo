@@ -1,0 +1,265 @@
+<div class="container">
+    <!-- Barra de pestañas -->
+    <div class="tabs">
+      <div class="tab active" data-tab="marzen">Colores</div>
+      <div class="tab" data-tab="rauchbier">Base Colores</div>
+      <div class="tab" data-tab="dunkles-bock">Camisas</div>
+      <div class="tab" data-tab="helles-bock">Tallas</div>
+      <div class="tab" data-tab="vienna">Pesos</div>
+    </div>
+
+    <!-- Contenido de pestañas -->
+
+    <!---------------- COLORES -------------------->
+    <div id="marzen" class="tab-content active">
+      <div class="container">
+        <h2>COLORES</h2>
+        <form [formGroup]="colores" class="form-grid">
+          <label for="color">Color:</label>
+          <input  formControlName="Id" class="Id" style="visibility: hidden; width: 0px;" >
+          <input type="text" id="color" name="color" class="color" formControlName="color" placeholder="Ej. Azul Marino">
+
+          <label for="baseColor">Base del Color:</label>
+          <input  formControlName="idbasecolor" class="idbasecolor" style="visibility: hidden; width: 0px;" >
+          <select id="baseColor" name="idbasecolor" formControlName="idbasecolor"  (click)="evenSelect('idbasecolor')">
+              <option name="nombrebase" class="nombrebase" value="">< {{this.option}} ></option>
+              <option [value]="item.IdBase" *ngFor="let item of base" >{{item.Descripcion}}</option>
+          </select>
+
+          <label for="peso">Peso:</label>
+          <input  class="Ids" id="Id" style="visibility: hidden; width: 0px;" >
+          <input type="text" id="peso" name="peso" class="peso" formControlName="peso" placeholder="Ej. 45g">
+
+          <!-- Botón Add -->
+          <div></div>
+          <button type="button" class="btn-add"><i class="fa-solid fa-plus"></i></button>
+        </form>
+
+        <button type="submit" class="btn-save" (click)="salvarDatos(1)">Salvar Datos</button>
+      </div>
+      <div id="tabla-container" class="tabla-container" style="height:280px; overflow: scroll;">
+          <!-- Encabezado -->
+          <div class="table-grid header">
+            <span>##</span>
+            <span>Id-color</span>
+            <span>Color</span>
+            <span>Peso</span>
+            <span>Acciones</span>
+          </div>
+
+          <div id="registros-lista"> 
+            <!-- Filas de datos -->
+            <div  class="table-grid" *ngFor="let item of this.colors; index as i;">
+              <input value="{{item.Idcolor}}" type="checkbox" id="{{ i }}" (click)="validarfilaTbodycolor(item.NombreColor, item.Base, item.Descripcion, item.Idcolor, item.peso_opcional)">
+              <span hidden>{{item.Idcolor}}</span>
+              <span>{{ item.NombreColor }}</span>
+              <span>{{ item.peso_opcional }}</span>
+              <span class="acciones" (click)="eliminarColores(item.Idcolor)"><i class="fa-solid fa-trash"></i></span>
+            </div>
+          </div>
+      </div>
+    </div>
+    <!---------------- BASES -------------------->
+    <div id="rauchbier" class="tab-content">
+      <div class="container">
+          <h2>BASE COLOR</h2>
+          <form [formGroup]="bases" class="form-grid">
+            <label for="color">Base:</label>
+            <input  formControlName="Idbase" class="Id" style="visibility: hidden; width: 0px;" >
+            <input type="text" name="nombase" class="nombase" formControlName="nombase" placeholder="Ej. Blanco">
+            <!-- Botón Add -->
+            <div></div>
+            <button type="button" class="btn-add"><i class="fa-solid fa-plus"></i></button>
+          </form>
+
+        <button type="submit" class="btn-save" (click)="salvarDatos(2)">Salvar Datos</button>
+      </div>
+      <div id="tabla-container" class="tabla-container" style="height:280px; overflow: scroll;">
+          <!-- Encabezado -->
+          <div class="table-grid header">
+            <span>##</span>
+            <span>Id</span>
+            <span>Base</span>
+            <span>Acciones</span>
+          </div>
+
+          <div id="registros-lista"> 
+            <!-- Filas de datos -->
+            <div  class="table-grid" *ngFor="let item of this.base; index as i;">
+              <input value="{{item.IdBase}}" type="checkbox" id="{{ i }}" (click)="validarfilaTbodybase(item.Descripcion, item.IdBase)">
+              <span hidden>{{item.IdBase}}</span>
+              <span>{{ item.Descripcion }}</span>
+              <span class="acciones" (click)="eliminarBase(item.IdBase)"><i class="fa-solid fa-trash"></i></span>
+            </div>
+          </div>
+      </div>
+    </div>
+    <!---------------- Camisas -------------------->
+    <div id="dunkles-bock" class="tab-content">
+      <div class="container">
+          <h2>Camisas</h2>
+          <form [formGroup]="camisas" class="form-grid">
+            <label>Estilo de Camisa: </label>
+            <input type="text" class="Id" name="Id"  formControlName="Id" style="visibility: hidden; width: 20px;">
+            <input type="text" class="descripcion" name="descripcion" id="descripcion" formControlName="descripcion" >
+            <!-- Botón Add -->
+            <div></div>
+            <button type="button" class="btn-add"><i class="fa-solid fa-plus"></i></button>
+          </form>
+
+        <button type="submit" class="btn-save" (click)="salvarDatos(3)">Salvar Datos</button>
+      </div>
+      <div id="tabla-container" class="tabla-container" style="height:280px; overflow: scroll;">
+          <!-- Encabezado -->
+          <div class="table-grid header">
+            <span>##</span>
+            <span>Id</span>
+            <span>Camisa</span>
+            <span>Acciones</span>
+          </div>
+
+          <div id="registros-lista"> 
+            <!-- Filas de datos -->
+            <div  class="table-grid" *ngFor="let item of this.shirth; index as i;">
+              <input value="{{item.Id}}" type="checkbox" id="{{ i }}" (click)="validarfilacamisas(item.Discripcion, item.Id)">
+              <span hidden>{{item.Id}}</span>
+              <span>{{ item.Discripcion }}</span>
+              <span class="acciones" (click)="eliminarCamisa(item.Id)"><i class="fa-solid fa-trash"></i></span>
+            </div>
+          </div>
+      </div>
+    </div>
+  <!---------------- Tallas -------------------->
+    <div id="helles-bock" class="tab-content">
+      <div class="container">
+          <h2>Tallas</h2>
+          <form [formGroup]="tallas" class="form-grid">
+            <label>Talla: </label>
+            <input type="text" class="Id" name="talla"  formControlName="talla" style="visibility: hidden; width: 20px;">
+            <input type="text" class="talla" name="talla" formControlName="talla" >
+            <label for="idcliente">Cliente: </label>
+            <input  formControlName="idcliente" class="idcliente" style="visibility: hidden; width: 20px;" >
+            <!-- <input *ngIf="this.banderaSelect !== true" type="text" name="nomcliente"  class="nomcliente" (mouseover)="validar($event)"> -->
+            <select class="form" name="idcliente" class="idcliente" formControlName="idcliente" (click)="evenSelect('idcliente')">
+              <option name="nombrebase" class="nombrebase" value="">< {{this.option}} ></option>
+              <option [value]="item.IdCliente" *ngFor="let item of cliente" >{{item.Nombre}}</option>
+            </select>
+            <!-- Botón Add -->
+            <div></div>
+            <button type="button" class="btn-add"><i class="fa-solid fa-plus"></i></button>
+          </form>
+
+        <button type="submit" class="btn-save" (click)="salvarDatos(4)">Salvar Datos</button>
+      </div>
+      <div id="tabla-container" class="tabla-container" style="height:280px; overflow: scroll;">
+          <!-- Encabezado -->
+          <div class="table-grid header">
+            <span>##</span>
+            <span>Id</span>
+            <span>Tallas</span>
+            <span>Clientes</span>
+            <span>Acciones</span>
+          </div>
+
+          <div id="registros-lista"> 
+            <!-- Filas de datos -->
+
+            <div  class="table-grid" *ngFor="let item of this.talls; index as i;">
+              <input value="{{item.Id}}" type="checkbox" id="{{ i }}" (click)="validarfilaTbodytalla(item.talla, item.cliente, item.Nombre, item.Id)">
+              <span hidden>{{item.Id}}</span>
+              <span>{{ item.talla }}</span>
+              <span>{{ item.Nombre }}</span>
+              <span class="acciones" (click)="eliminarCamisa(item.Id)"><i class="fa-solid fa-trash"></i></span>
+            </div>
+          </div>
+      </div>
+    </div>
+    <!---------------- Pesos -------------------->
+    <div id="vienna" class="tab-content">
+      <div class="container">
+          <h2>Pesos</h2>
+          <form [formGroup]="peso" class="form-grid">
+            <label>Cliente: </label>
+            <input  formControlName="idCliente" class="idCliente" style="visibility: hidden; width: 0px;">
+            <select id="idCliente" class="idCliente" name="idCliente" formControlName="idCliente" (click)="evenSelect('idCliente')">
+              <option value="">< {{this.itemPesos[6]}} ></option>
+              <option id="selectId" [value]="item.IdCliente" *ngFor="let item of cliente" >{{item.Nombre}}</option>
+            </select>
+            <label>Tallas: </label>
+            <div></div>
+            <div class="box_talla">
+              <div *ngFor="let item of tallaXC; index as i;" class="box">
+                <label for="normal"> {{item.talla}} Peso: </label>
+                <input  value="{{item.talla}}" id="box{{i}}" class="cajas" type="checkbox" (click)="adArray(item.talla)">
+                <input  type="text" class="{{item.talla}}" id="cant{{i}}"  value="0" style="height: 16px; width: 55px;">
+              </div>
+            </div>
+
+            <label>Denominacion: </label>
+            <input  formControlName="Denominacion" class="Denominacion" style="visibility: hidden; width: 0px;">
+            <select class="Denominacion" name="Denominacion" formControlName="Denominacion" (change)="selectValue($event)">
+               <option value="">< {{this.itemPesos[2]}} ></option> 
+               <option value="Kg">Kg</option>
+               <option value="gr">gramos</option>
+               <option value="lb">Libras</option>
+            </select>
+            <label>EstiloCamisa: </label>
+            <input  formControlName="idEstiloCamisa" class="idEstiloCamisa" style="visibility: hidden; width: 0px;">
+            <select class="idEstiloCamisa" name="idEstiloCamisa" formControlName="idEstiloCamisa" (click)="evenSelect('idEstiloCamisa')">
+              <option value="">< {{this.itemPesos[4]}} ></option>  
+              <option [value]="item.Id" *ngFor="let item of shirth" >{{item.Discripcion}}</option>
+            </select>
+            <label>Base: </label>
+            <input  formControlName="idBase" class="idBase" style="visibility: hidden; width: 0px;">
+            <select class="idBase" name="idBase" formControlName="idBase" (click)="evenSelect('idBase')">
+              <option value="">< {{this.itemPesos[8]}} ></option>
+              <option [value]="item.IdBase" *ngFor="let item of base" >{{item.Descripcion}}</option>
+            </select>
+             
+            <!-- Botón Add -->
+            <div></div>
+            <button type="button" class="btn-add"><i class="fa-solid fa-plus"></i></button>
+          </form>
+
+        <button type="submit" class="btn-save" (click)="salvarDatos(5)">Salvar Datos</button>
+      </div>
+      <div>
+        <div>
+          <div class="search-box">
+            <label for="search">Buscar por</label>
+            <input id="search"
+                type="text"
+                placeholder="valor"
+                #buscador (input)="onSearch(buscador.value)" />
+          </div>
+        </div>
+              <div id="tabla-container" class="tabla-container" style="height:280px; overflow: scroll;">
+          <!-- Encabezado -->
+          <div class="table-grid header">
+            <span>##</span>
+            <span>Id</span>
+            <span>Tallas</span>
+            <span>Peso</span>
+            <span>Tipo Camisa</span>
+
+            <span>Cliente</span>
+            <span>Base</span>
+            <span>Acciones</span>
+          </div>
+
+          <div id="registros-lista"> 
+            <!-- Filas de datos -->
+            <div  class="table-grid" *ngFor="let item of this.filtered; index as i;">
+              <input value="{{item.Id}}" type="checkbox" id="{{ i }}" (click)="validarfilapesos(item.Talla, item.Peso, item.Denominacion, item.Estilo_Camisa, item.Discripcion, item.cliente, item.Nombre, item.basecolor, item.nombasecolor, item.Id)">
+              <span >{{item.Id}}</span>
+              <span>{{ item.Talla }}</span>
+              <span>{{ item.Peso }}</span>
+              <span>{{ item.Discripcion }}</span>
+              <span>{{ item.Nombre }}</span>
+              <span>{{ item.basecolor }}</span>
+              <span class="acciones" (click)="eliminarCamisa(item.Id)"><i class="fa-solid fa-trash"></i></span>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>

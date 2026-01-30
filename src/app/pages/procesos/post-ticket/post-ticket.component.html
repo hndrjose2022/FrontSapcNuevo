@@ -1,0 +1,91 @@
+
+<div class="contenedor" style="height:810px; overflow: scroll;">
+  <div class="app">
+    <h2>CONSULTA DE TICKETS</h2>
+
+    <div class="search-box">
+      <label for="search">Buscar por</label>
+      <input id="search"
+            type="text"
+            placeholder="valor"
+            (keyup.enter)="onSearch($event)" maxlength="9"/>
+    </div>
+    <div>
+      <!-- Header principal -->
+      <div class="registro-head">
+        <div>
+          <input type="checkbox" />
+        </div>
+        <span>Registro: {{ data[0].DesTicket }}</span>
+        <button class="arrow-btn" (click)="toggleExtra()" [class.open]="isOpen">
+          <div class="arrow-icon"></div>
+        </button>
+      </div>
+      <!-- Info general -->
+      <div class="registro-info">
+        <span><span class="label-bold">Dispo:</span> {{ data[0].Dispo }}</span>
+        <span><span class="label-bold" >Cliente</span> {{ data[0].Nombre }} </span>
+        <span><span class="label-bold">Lote:</span> {{ data[0].Lote }}</span>
+        <span><span class="label-bold">PO:</span> {{ data[0].po }}</span>
+        <span><span class="label-bold">Estilo:</span> {{ data[0].Estilo }}</span>
+        <span><span class="label-bold">Color:</span> {{ data[0].Color }}</span>
+      </div>
+      <!-- Stats -->
+      <div class="registro-stats-header">
+        <div>Talla</div>
+        <div>Global</div>
+        <div>Tickes</div>
+      </div>
+      <div class="registro-stats-values">
+        <div>{{ data[0].Talla }}</div>
+        <div>{{ data[0].CantPCS | number:'1.0-0' }}</div>
+        <div>{{ data[0].Tot_Tickets | number:'1.0-0' }}</div>
+      </div>
+    </div>
+    <!-- Barra de progreso -->
+    <div class="progress-wrapper">
+      <div class="progress-bar">
+        <div
+          class="progress-fill"
+          [style.width.%]="data[0].percent"
+        >
+          {{ data[0].percent }}%
+        </div>
+      </div>
+    </div>
+    <!-- Contenido extra -->
+    <div class="registro-extra" [class.open]="isOpen">
+      <div class="registro-extra-inner">
+        <!-- Aquí puedes poner lo que quieras -->
+        <p>Contenido extra del registro {{ data[0].DesTicket }}.</p>
+        <p>Puedes colocar una tabla detallada, movimientos, tickets, etc.</p>
+
+
+      </div>
+        <div id="tabla-container" class="tabla-container" style="height:280px; overflow: scroll;">
+            <!-- Encabezado -->
+            <div class="table-grid header">
+              <span>###</span>
+              <span>Ticket</span>
+              <span>Pcs</span>
+              <span>Estado</span>
+              <span>Equipo</span>
+            </div>
+
+            <div id="registros-lista"> 
+              <!-- Filas de datos -->
+              <div  class="table-grid" *ngFor="let item of this.tike; index as i;">
+                <input value="{{item.Tiket}}" type="checkbox" id="{{ i }}">
+                <span hidden>{{item.Tiket}}</span>
+                <span>{{ item.CantPcs }}</span>
+                <span>{{ item.NombreEstado }}</span>
+                <select name="equipo" id="equipo" class="valselect" style="width: 100px;">
+                    <option value="50">--- Elija la opcion --- </option>
+                    <option [value]="item.IdEquipo" *ngFor="let item of equipos" >{{ item.Nombre_Equipo }}</option>
+                </select>
+              </div>
+            </div>
+        </div>
+    </div>
+  </div>
+</div>

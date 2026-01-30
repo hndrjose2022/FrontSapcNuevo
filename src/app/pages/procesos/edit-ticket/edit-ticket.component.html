@@ -1,0 +1,123 @@
+  <div id="loader-overlay" class="loader-overlay" [class.active]="loader">
+    <div class="loader"></div>
+  </div>
+<div class="contenedor">
+  <h2 class="titulo">MODIFICACION DE TICKETS</h2>
+  <a class="link" routerLink="/dashboard/consl-tikets">Consultar</a>
+
+  <!-- PANEL INFORMACIÓN -->
+  <div class="panel-info">
+    <div class="info-header">
+      <span>Información</span>
+      <button class="btn-refrescar">Refrescar</button>
+    </div>
+
+    <div class="info-body">
+      <div class="info-grid">
+        <div class="info-item">
+          <label>Fecha Actual</label>
+          <span class="fake-text">dd / mm / aaaa</span>
+        </div>
+
+        <div class="info-item ticket">
+          <label># Ticket</label>
+          <input type="text" class="input" id="buscar" maxlength="9" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DETALLE -->
+   <div style="height:400px; overflow: scroll;">
+        <div class="detalle-bar">
+            <span>Detalle</span>
+            <button class="btn-mini habilitar" (click)="mostrar()">Ver</button>
+        </div>
+
+        <!-- TABLA -->
+      <table class="tabla-tickets">
+        <thead>
+          <tr>
+            <th><i class="fa-solid fa-list"></i>
+                *
+            </th>
+            <th>Ticket</th>
+            <th>P.O.</th>
+            <th>Dispo</th>
+            <th>Estilo</th>
+            <th>Lote</th>
+            <th>Color</th>
+            <th>Talla</th>
+            <th>Cant. Piezas</th>
+            <th>Global</th>
+            <th>Fecha</th>
+
+          </tr>
+        </thead>
+        <tbody id="registros-lista">
+          <tr *ngFor="let item of this.data; index as i;">
+            <td><input value="{{item.Tiket}}" type="checkbox" id="{{ i }}" class="uncheck" /></td>
+            <td> {{ item.Tiket }} </td>
+            <td> {{ item.po }} </td>
+            <td> {{ item.Dispo }} </td>
+            <td> {{ item.Estilo }} </td>
+            <td> {{ item.Lote }} </td>
+            <td> {{ item.Color }} </td>
+            <td> {{ item.Talla }} </td>
+            <td> {{ item.CantPcs }} </td>
+            <td> {{ item.CantPCS }} </td>
+            <td> {{ item.FechRecibo.split("T")[0] }} </td>
+          </tr>
+        </tbody>
+      </table>
+   </div>
+
+
+<br>
+<br>
+   <form  [formGroup]="nuvData" class="form-grid">
+    <!-- Fila 1 -->
+    <div class="field">
+      <label for="cantidad" class="label-alert">Ingrese el Nuevo Valor</label>
+      <input formControlName="cantidad" id="cantidad" type="text" class="input" />
+    </div>
+
+    <div class="field">
+       <label for="area">Area</label>
+       <select name="area" id="area" formControlName="area">
+          <option value="" > -- Elija una Area -- </option>
+          <option [value]="item.Id" *ngFor="let item of arrAreas">{{ item.NomArea }}</option>
+       </select>
+    </div>
+
+    <div class="field">
+      <label for="user">Solicitado por:</label>
+      <input type="text" class="input" id="user" formControlName="user" />
+    </div>
+
+    <!-- Fila 2 (ancho completo) -->
+    <div class="field full">
+      <label for="observacion" >Observacion</label>
+      <textarea  id="observacion" formControlName="observacion" class="input textarea" rows="3"></textarea>
+    </div>
+
+    <!-- Procesar -->
+    <div class="procesar full">
+      <strong>Procesar Informacion</strong>
+    </div>
+
+    <!-- Botón -->
+    <div class="acciones full">
+      <button type="button" class="btn-enviar" (click)="EnviaData()">Enviar</button>
+    </div>
+  </form>
+</div>
+<script>
+  function showLoader() {
+    document.getElementById("loader-overlay").classList.add("active");
+  }
+
+  function hideLoader() {
+    document.getElementById("loader-overlay").classList.remove("active");
+  }
+</script>

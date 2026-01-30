@@ -1,0 +1,152 @@
+/* Contenedor principal */
+.form-container {
+  max-width: 1100px;
+  margin: auto;
+  background-color: #fff;
+  border: 1px solid #b0bec5;
+  border-radius: 8px;
+  padding: 25px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* GRID GENERAL: formulario dividido en 2 columnas */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 30px;
+  align-items: start;
+}
+
+/* --- Columna izquierda --- */
+.form-left {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 10px 15px;
+  align-items: center;
+}
+
+label {
+  font-weight: 600;
+  color: #333;
+}
+
+input[type="text"], select {
+  width: 100%;
+  padding: 7px;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+input[type="radio"] {
+  margin-right: 5px;
+}
+
+/* --- Columna derecha: imagen y subida --- */
+.form-right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.img-preview {
+  width: 220px;
+  height: 180px;
+  background-color: #fff;
+  border: 1px solid #000;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+  margin-bottom: 10px;
+}
+
+.img-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+input[type="file"] {
+  margin-top: 5px;
+}
+
+.btn-guardar {
+  background-color: #005da3;
+  color: #fff;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  grid-column: span 2;
+  margin-top: 10px;
+}
+
+.btn-guardar:hover {
+  background-color: #00497f;
+}
+
+/* --- Bloque de tallas --- */
+.tallas-container {
+  border: 2px solid #8eb1d9;
+  border-radius: 8px;
+  margin-top: 25px;
+  padding: 15px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px 20px;
+  align-items: center;
+}
+
+.tallas-container label {
+  font-weight: 500;
+}
+
+.tallas-container input[type="text"] {
+  width: 50px;
+  text-align: center;
+}
+
+/* --- Selector de colores --- */
+.color-section {
+  margin-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.color-section select {
+  width: 48%;
+  padding: 7px;
+  border-radius: 5px;
+  border: 1px solid #bbb;
+}
+
+/* Responsive */
+@media (max-width: 850px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+  .form-right {
+    align-items: flex-start;
+  }
+}
+
+/* ===== Botón principal ===== */
+.btn-generar {
+  display: block;
+  margin-left: auto;
+  background-color: #0066cc;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.btn-generar:hover {
+  background-color: #004c99;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}

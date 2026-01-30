@@ -1,0 +1,80 @@
+.contenedor{
+    background-color: #fafbfd;
+    height: 500px;
+    width: 280px;
+    /* border: 1.2px solid #F21BBD; */
+    border-radius: 9px 9px 9px 9px;
+    margin:  8rem auto auto auto;
+}
+
+.login {
+    text-align: center;
+    font-size: 25px;
+}
+
+form{
+    height: 400px;
+    width: 92%;
+    margin-top: 3rem;
+    margin-left: .8rem;
+    display: grid;
+    grid-template-rows: 2fr 1fr 1fr 1fr 1fr;
+}
+
+.campo {
+    display: grid;
+    grid-template-rows: 25px 25px;
+    margin-left: 2.8rem;
+}
+
+.campo>label {
+    font-size: 17px
+}
+
+.campo>input {
+    width: 80%;
+    border: 1px solid black;
+    height: 27px;
+}
+
+/* .nombre {
+    
+    width: 77%;
+} */
+
+/* .btnlogin {
+    margin-top: 2rem;
+} */
+
+.btnlogin>input {
+
+    margin-top: 1rem;
+    margin-left: 3.5rem;
+    width: 55%;
+    background-color: #9E1922;
+}
+
+a {
+    margin-left: 1rem;
+}
+@media only screen and (min-width: 900px) {
+    .contenedor{
+        height: 500px;
+        width:40%;
+        /* border: 2px solid #F21BBD; */
+        display: grid;
+        margin:  5rem auto auto auto;
+    }
+    .campo {
+        margin-left: 3.8rem;
+    }
+    .btnlogin {
+        margin: 0 auto auto auto;
+        
+    }
+    .btnlogin>input {
+        width: 130px;
+        background-color: #9E1922;
+        margin-left: 1.5rem;
+    }
+}

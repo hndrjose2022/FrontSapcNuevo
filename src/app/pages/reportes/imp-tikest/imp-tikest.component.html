@@ -1,0 +1,117 @@
+  <div id="loader-overlay" class="loader-overlay" [class.active]="loader">
+    <div class="loader"></div>
+  </div>
+  
+  <div class="app" style="height:710px; overflow: scroll;">
+    <!-- FILTROS -->
+    <div  class="filters">
+      <label><input type="checkbox" class="Folder" (click)="cargarFolder()"> Folder</label>
+      <label><input type="checkbox" class="Ticket" (click)="cargarTicket()"> Tickets</label>
+      <label><input type="checkbox" class="Lote" (click)="cargarLote()"> Lote</label>
+      <a routerLink="/dashboard/consl-tikets">Consultar</a>
+      <span></span>
+    </div>
+
+    <!-- BUSCADOR -->
+    <form [formGroup]="nuvData" class="search-row">
+      <span>#</span>
+      <input id="buscar"  type="text" formControlName="folder" placeholder="225">
+      <button *ngIf="Bandera" class="btn-primary" value="Buscar Folder"  (click)="obtenerTickets()">Buscar Folder</button>
+      <button *ngIf="!Bandera1" class="btn-primary" value="Buscar Tickets" (click)="obtenerUnTicket()">Buscar Tiket</button>
+      <button *ngIf="!Bandera2" class="btn-primary" value="Buscar x Lotes" (click)="obtenerXLotes()">Buscar Lote</button>
+      <button class="btn-primary" onclick="javascript:imprim1Hola();">Imprimir</button>
+    </form>
+    <!-- ################################################################################################# -->
+    <!-- TARJETA DE DETALLE -->
+    <div   style="height:540px; overflow: scroll;">
+      <!--######################################## CUERPO ################################################### *ngIf="!this.impTicket"--> 
+      <div id="impresionTike">
+      <!-- CUERPO -->
+      <div class="card" *ngFor="let item of this.data">
+        <!-- ENCABEZADO -->
+        <div class="card-header"  >
+          <div class="header-info">
+            <span><strong>Cliente:</strong> {{ item.Nombre }} </span>
+            <span><strong>PO:</strong> {{item.po}}</span>
+            <span><strong>Peso:</strong> {{item.Peso}}</span>
+            <span><strong>Tipo:</strong> {{item.Discripcion}}</span>
+            <span><strong>Comentario:</strong> {{item.pObservacion}} </span>
+          </div>
+          <div class="header-image">
+            <img [src]=" item.Imagenes | imgestilo " alt="Imagen de estilo">
+          </div>
+        </div>
+        <div class="card-body" >
+        <!-- IZQUIERDA -->
+          <div class="left-column">
+            <div class="info-table">
+              <div><span><strong>#Ticket: {{item.Tiket}}</strong></span> <span><strong>#Lote:</strong> {{ item.Lote }}</span></div>
+              <div><span><strong>Estilo:</strong> {{item.Estilo}}</span><span><strong>Dispo:</strong> {{item.Dispo}}</span></div>
+              <div><span><strong>Color:</strong> {{item.Color}}</span><span><strong>Fecha Recibo:</strong> {{ item.FechRecibo }}</span></div>
+              <div><span><strong>Fecha Export:</strong></span><span><strong>Proceso:</strong> {{item.nomProceso}}</span></div>
+            </div>
+            <div class="sub-table">
+              <div><strong>Género</strong><br>{{item.Descripcion}}</div>
+              <div><strong>Talla</strong><br>{{item.Talla}}</div>
+              <div><strong>Piezas</strong><br>{{item.cantTicket}}</div>
+              <div><strong>Global</strong><br>{{item.CantPCS}}</div>
+              <div><strong>Ticket</strong><br>{{item.Num_Ticket}}  De {{item.Tot_Tickets}}</div>
+              <div *ngIf="item.bandera"><strong>Cant. Lavado</strong><br>{{item.can}}</div>
+            </div>
+
+            <div class="obs-section">
+              <div class="col">
+                <span>Fech. Soda</span>
+                <span>Fech. Enrollado</span>
+                <span>Tie Dye</span>
+                <span>Equipo Pintado</span>
+                <span>Fecha</span>
+                <span>Reposo</span>
+                <span>Serigrafía</span>
+                <span>Máquina #</span>
+                <span>Hora</span>
+                <span>Operario</span>
+              </div>
+              <div class="col">
+                <span>Lavandería</span>
+                <span>Máquina Lavado</span>
+                <span>Fecha / Hora</span>
+                <span>Máquina Secado</span>
+                <span>Fecha / Hora</span>
+                <span>Turno</span>
+                <span>Operario</span>
+                <span>Observaciones: {{item.Observacion}}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- DERECHA -->
+          <div class="right-column">
+            <div class="plant-section">
+              <strong>Planta: SAINT MATTHEWS</strong>
+              <span>Primeras____________________</span>
+              <span>Parciales____________________</span>
+              <span>Irregulares__________________</span>
+              <span>Terceras____________________</span>
+              <span>Reparaciones________________</span>
+            </div>
+            <div class="barcode-box">
+              <!-- <div class="barcode"></div> barcode-number   [banderaModal]="banderaModal"-->
+              <div class="barcode-number">{{item.CodBard}}</div>
+            </div>
+          </div>
+        </div>
+      </div >
+      </div>
+   </div>
+
+</div>
+<script>
+  function showLoader() {
+    document.getElementById("loader-overlay").classList.add("active");
+  }
+
+  function hideLoader() {
+    document.getElementById("loader-overlay").classList.remove("active");
+  }
+</script>
